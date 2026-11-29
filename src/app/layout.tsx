@@ -47,6 +47,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  // Pinterest domain verification
+  other: {
+    'p:domain_verify': '965fd91dcd2ad507cfc77c0a95a443b7',
+  },
 };
 
 // export const viewport: Viewport = {
