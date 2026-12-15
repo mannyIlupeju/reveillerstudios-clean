@@ -92,8 +92,8 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     return item.node
   })
 
-  const isSoldOut = (variant: SizeInfo) =>
-    variant.quantityAvailable === 0 || !variant.availableForSale;
+  // productQuery doesn't fetch availableForSale, so stock count is the only signal here.
+  const isSoldOut = (variant: SizeInfo) => variant.quantityAvailable === 0;
   const allSoldOut = productVariants.every(isSoldOut);
 
   const canAddToCart =
