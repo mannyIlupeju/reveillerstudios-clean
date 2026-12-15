@@ -17,7 +17,8 @@ export default function ShippingAndReturns() {
         <p className="mb-2">We offer local shipping exclusively to <strong>Winnipeg &amp; Toronto</strong>.</p>
         <ul className="list-disc pl-6 mb-4">
           <li><strong>Standard Items:</strong> 8–9 business days</li>
-          <li><strong>Cut &amp; Sew Products:</strong> 2–4 weeks</li>
+          <li><strong>Denim (made to order):</strong> about 2 weeks</li>
+          <li><strong>Other Cut &amp; Sew Products:</strong> 2–4 weeks</li>
         </ul>
 
         <h3 className="text-lg font-semibold mt-6 mb-2">International Shipping</h3>

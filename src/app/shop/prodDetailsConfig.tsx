@@ -85,6 +85,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
   const collectionItems = collectionItemSearch.filter((item:any) => item !== "All")
 
   const collectionItem = collectionItems[0]
+  const isDenim = collectionItems.includes('denims')
 
 
 
@@ -499,6 +500,12 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
             </motion.span>
           </AnimatePresence>
         </button>
+
+        {isDenim && (
+          <p className="prodDetailsOptionsBox w-fit px-3 py-2 text-sm font-normal">
+            Made to order. Arrives in about 2 weeks.
+          </p>
+        )}
 
         {/* Loader and error UI */}
         {isCartLoading && (
