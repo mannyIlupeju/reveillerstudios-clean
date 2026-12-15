@@ -146,20 +146,10 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
           >
             <div className="flex justify-end button">
               <button
+                type="button"
                 aria-label="Close"
                 onClick={closeModal}
-                onTouchStart={(e) =>
-                  e.currentTarget.classList.add("rotate-45")
-                }
-                onTouchEnd={(e) =>
-                  e.currentTarget.classList.remove("rotate-45")
-                }
-                onMouseDown={(e) =>
-                  e.currentTarget.classList.add("rotate-45")
-                }
-                onMouseUp={(e) =>
-                  e.currentTarget.classList.remove("rotate-45")
-                }
+                className="-m-2 p-2"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -167,13 +157,13 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-6 transition-transform duration-300 md:w-10 md:h-10 cursor-pointer rotate-0 hover:rotate-45 active:rotate-45 focus:rotate-45"
-                  tabIndex={0}
+                  className="size-6 md:w-10 md:h-10"
+                  aria-hidden="true"
                 >
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M12 4.5v15m7.5-7.5h-15"
+                    d="M6 18 18 6M6 6l12 12"
                   />
                 </svg>
               </button>

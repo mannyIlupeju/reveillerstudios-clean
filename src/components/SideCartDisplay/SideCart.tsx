@@ -169,14 +169,6 @@ export default function SideCart() {
                 <span className="text-lg">Sub Total:  </span>
                 <span>{formatMoney(Number(cartTotal), currency.code)}</span>
               </div>
-               {cartItems.length > 0 && (
-                  <button
-                    className="border-black border-2 mx-auto p-2 checkout-button"
-                    onClick={() => handleCheckout(cartId)}
-                  >
-                    <h1>Checkout</h1>
-                  </button>
-               )}
             </div>
           {cartItems.length > 0 && (
             <div className="mt-32">
@@ -186,7 +178,17 @@ export default function SideCart() {
           )}
           </div>
 
-          <p className="text-xl mx-auto my-4">Estimated Total: {formatMoney(Number(cartTotal), currency.code)} </p>
+          {/* Pinned footer: Checkout stays visible however many items are in the bag */}
+          <p className="text-xl mx-auto mt-3 mb-3">Estimated Total: {formatMoney(Number(cartTotal), currency.code)} </p>
+          {cartItems.length > 0 && (
+            <button
+              type="button"
+              className="mx-auto mb-5 shrink-0 checkout-button after:hidden"
+              onClick={() => handleCheckout(cartId)}
+            >
+              Checkout
+            </button>
+          )}
           <button
             className="bg-zinc-800 w-full text-white p-4 mx-auto"
             onClick={handleGoToCart}
