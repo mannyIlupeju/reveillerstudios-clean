@@ -38,7 +38,7 @@ export default function ShippingAndReturns() {
 
         <h3 className="text-lg font-semibold mt-6 mb-2">Delivery Times</h3>
         <ul className="list-disc pl-6 mb-4">
-          <li><strong>Standard items within Canada:</strong> 8–9 business days</li>
+          <li><strong>Standard items:</strong> 8–9 business days</li>
           <li><strong>Denim (made to order):</strong> about 2 weeks</li>
           <li><strong>Other Cut &amp; Sew Products:</strong> 2–4 weeks</li>
         </ul>
@@ -49,17 +49,16 @@ export default function ShippingAndReturns() {
           and Royal Mail (UK).
         </p>
         <p className="mb-4">
-          Applicable duties and import taxes are calculated at checkout. Once your
-          package arrives in the destination country, Reveiller Studios is no
-          longer responsible for delays, mishandling, customs procedures, or
+          Once your package arrives in the destination country, Reveiller Studios
+          is no longer responsible for delays, mishandling, customs procedures, or
           additional fees. Please contact your local postal or customs office for
           assistance.
         </p>
 
         <h3 className="text-lg font-semibold mt-6 mb-2">Customs &amp; Import Fees</h3>
         <p className="mb-4">
-          The recipient is responsible for all customs fees, taxes, and brokerage
-          charges. You may be required to sign forms before delivery. If a package
+          Customers outside Canada are responsible for all duties, customs fees,
+          import taxes, and brokerage charges. You may be required to sign forms before delivery. If a package
           is seized by customs and returned unopened, you may request a refund on
           the merchandise only.
         </p>
