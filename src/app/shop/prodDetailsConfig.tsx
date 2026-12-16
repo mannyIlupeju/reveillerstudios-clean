@@ -13,7 +13,6 @@ import { setLoading, setError } from '../../../store/cartSlice';
 import type { RootState } from '../../../store/store';
 import { CartItem } from '../../../store/cartSlice';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
-import { useCurrency } from '../../Context/context/CurrencyContext';
 import { formatMoney } from '../../utils/formatMoney';
 import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 
@@ -72,7 +71,6 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
   const dispatch = useDispatch()
   const cartState = useSelector((state: RootState) => state.cart)
 
-  const { currency } = useCurrency();
   const prefersReducedMotion = useReducedMotion();
 
   const {quantityAvailable, setQuantityAvailable, sizeInfo, setSizeInfo, cartId, setCartId, setIsCartOpen}= useGlobalContext()
@@ -104,6 +102,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     Boolean(sizeDetails.value);
 
   const productPrice = priceRange.minVariantPrice.amount
+  const productCurrency = priceRange.minVariantPrice.currencyCode
 
   const productImages = images.edges.map((item:any) => item.node.originalSrc)
   const productImage = productImages[0]
@@ -302,8 +301,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
              price: Number(productPrice),
              quantity: selectedQuantity,
              image: productImage,
-             currencyCode:
-               variants.edges[0]?.node.priceV2.currencyCode || "USD",
+             currencyCode: productCurrency,
              size: {
                name: sizeDetails?.name ?? '',
                value: sizeDetails?.value ?? '',
@@ -317,8 +315,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
                },
                priceV2: {
                  amount: Number(productPrice),
-                 currencyCode:
-                   variants.edges[0]?.node.priceV2.currencyCode || "USD",
+                 currencyCode: productCurrency,
                },
                product: {
                  title: title,
@@ -397,7 +394,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     <aside className='xl:absolute xl:z-1 xl:top-12 xl:text-lg xl:mx-0 mx-2 xl:ml-4 text-sm flex justify-items-center flex-col w-fit gap-5 font-bold cursor-pointer'>
       <div className='prodDetailsOptionsBox p-3 xl:text-xl lg:text-lg text-sm flex gap-10 w-2xl rounded-lg border-black'>
         <p className='text-lg font-extra bold'>{title}</p>
-        <p className="flex items-center text-sm">{formatMoney(Number(productPrice), currency.code)}</p>
+        <p className="flex items-center text-sm">{formatMoney(Number(productPrice), productCurrency)}</p>
       </div>
 
       <section className="flex flex-col">

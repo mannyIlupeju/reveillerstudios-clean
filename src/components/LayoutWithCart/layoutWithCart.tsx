@@ -1,5 +1,6 @@
 'use client';
 
+import type { CountryCode } from '@/utils/detectCountry/detectCountry';
 import React, { useEffect, useState } from 'react';
 import SideNav from '../SideNavDisplay/SideNav';
 import SideCart from '../SideCartDisplay/SideCart';
@@ -13,7 +14,7 @@ import { AnimatePresence } from 'motion/react';
 
 type Props = {
   children: React.ReactNode;
-  detectedCountry: 'CA' | 'US';
+  detectedCountry: CountryCode;
 };
 
 export default function LayoutWithCartClient({ children, detectedCountry }: Props) {

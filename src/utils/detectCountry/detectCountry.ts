@@ -10,11 +10,20 @@
 // (it uses next/headers, which is unavailable on the client).
 import { cookies, headers } from 'next/headers';
 
-export type CountryCode = 'CA' | 'US';
+// The countries the store ships to, each with its own Shopify market and
+// currency (CAD, USD, GBP). Anyone else sees US prices.
+const STORE_COUNTRIES = ['CA', 'US', 'GB'] as const;
+
+export type CountryCode = (typeof STORE_COUNTRIES)[number];
+
+const toStoreCountry = (value?: string | null) =>
+  STORE_COUNTRIES.find((country) => country === value);
 
 export async function detectCountry(): Promise<CountryCode> {
   const [cookieStore, headerStore] = await Promise.all([cookies(), headers()]);
-  const cookieCountry = cookieStore.get('user-country')?.value;
-  const headerCountry = headerStore.get('x-vercel-ip-country');
-  return cookieCountry === 'CA' || headerCountry === 'CA' ? 'CA' : 'US';
+  return (
+    toStoreCountry(cookieStore.get('user-country')?.value) ??
+    toStoreCountry(headerStore.get('x-vercel-ip-country')) ??
+    'US'
+  );
 }

@@ -1,9 +1,10 @@
 'use client';
+import type { CountryCode } from '@/utils/detectCountry/detectCountry';
 import { useEffect, useState } from 'react';
 import { useGlobalContext } from '@/Context/GlobalContext';
 
 type Props = {
-  detectedCountry: 'CA' | 'US';
+  detectedCountry: CountryCode;
 };
 
 const CountrySwitchModal = ({ detectedCountry }: Props) => {
@@ -11,11 +12,11 @@ const CountrySwitchModal = ({ detectedCountry }: Props) => {
   // Whether this modal WANTS to be shown, independent of whether it's
   // actually allowed to render right now.
   const [wantsToShow, setWantsToShow] = useState(false);
-  const [savedCountry, setSavedCountry] = useState<'CA' | 'US' | null>(null);
+  const [savedCountry, setSavedCountry] = useState<CountryCode | null>(null);
 
   useEffect(() => {
-    const match = document.cookie.match(/user-country=(CA|US)/);
-    const stored = match?.[1] === 'CA' || match?.[1] === 'US' ? match[1] as 'CA' | 'US' : null;
+    const match = document.cookie.match(/user-country=(CA|US|GB)/);
+    const stored = (match?.[1] as CountryCode | undefined) ?? null;
     setSavedCountry(stored);
 
     // Show modal if detected country and stored country do not match
@@ -51,9 +52,7 @@ const CountrySwitchModal = ({ detectedCountry }: Props) => {
         <div className="bg-white p-6 rounded-xl text-center w-[90vw] max-w-sm md:max-w-md shadow-lg">
           <h2 className="text-lg font-semibold mb-2">Switch Store?</h2>
           <p className="mb-4">
-            {detectedCountry === 'US'
-              ? `You're browsing from US. Would you like to switch to the US store?`
-              : `You're browsing from CA. Would you like to switch to the CA store?`}
+            {`You're browsing from ${detectedCountry}. Would you like to switch to the ${detectedCountry} store?`}
           </p>
           <div className="flex gap-4 justify-center">
             <button

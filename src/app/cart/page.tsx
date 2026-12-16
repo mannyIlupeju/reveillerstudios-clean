@@ -3,6 +3,7 @@ import Head from 'next/head';
 import { cookies } from 'next/headers';
 import CartDisplay from '../../components/CartDisplay/cartDisplay';
 import Link from 'next/link';
+import { detectCountry } from '@/utils/detectCountry/detectCountry';
 import { getProductRecommendations } from '../shop/prodRecommendations';
 
 export const dynamic = 'force-dynamic';
@@ -16,12 +17,8 @@ export default async function CartPage() {
 
   try {
     const cookieStore = await cookies();
-    const { cartId, userCountry } = {
-      cartId: cookieStore.get('cartId')?.value,
-      userCountry: cookieStore.get('user-country')?.value,
-    };
-
-    const country = userCountry === 'CA' ? 'CA' : 'US';
+    const cartId = cookieStore.get('cartId')?.value;
+    const country = await detectCountry();
 
 
 

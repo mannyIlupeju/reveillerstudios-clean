@@ -2,7 +2,6 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useCurrency } from '../../Context/context/CurrencyContext';
 import { formatMoney } from '../../utils/formatMoney';
 
 type Item = {
@@ -45,7 +44,6 @@ type Props = {
 };
 
 export default function ProductGrid({ items, isProductGrid = true }: Props) {
-  const { currency } = useCurrency();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const sortedProducts = useMemo(() => {
@@ -123,7 +121,7 @@ export default function ProductGrid({ items, isProductGrid = true }: Props) {
               <span>
                 {formatMoney(
                   Number(item.priceRange.minVariantPrice.amount),
-                  currency.code
+                  item.priceRange.minVariantPrice.currencyCode
                 )}
               </span>
             </div>

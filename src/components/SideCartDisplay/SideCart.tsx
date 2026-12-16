@@ -13,7 +13,6 @@ import {useSelector, useDispatch} from 'react-redux'
 import { removeItem, setLoading, updateQuantity, setCartItems, setError, clearCart } from "../../../store/cartSlice";
 import { removeCartItem, updateCartQty, refreshCart, handleCheckout} from "../../utils/cartFunctions/cartFunctions";
 import useIsMobile from '../../../hooks/useIsMobile';
-import { useCurrency } from '../../Context/context/CurrencyContext';
 import { formatMoney } from '../../utils/formatMoney';
 import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 import { sheetMotion, SHEET_POSITION } from '../MobileSheet/MobileSheet';
@@ -27,7 +26,6 @@ export default function SideCart() {
   const dispatch = useDispatch();
   const { setIsCartOpen, isCartOpen, recommendedItems} = useGlobalContext();
   // const [recommendedItems, setRecommendedItems] = useState<any[]>([]);
-  const { currency } = useCurrency();
   const cartItems = useSelector((state: RootState) => state.cart.cart);
   const [cartId, setCartId] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
@@ -56,6 +54,7 @@ export default function SideCart() {
   if (!hydrated) return null;
 
   const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
+  const cartCurrency = cartItems[0]?.currencyCode;
 
   const handleCloseCart = () => setIsCartOpen(false);
   const handleGoToCart = () => router.push('/cart');
@@ -142,7 +141,7 @@ export default function SideCart() {
                 </div>
                 <div className="flex flex-col justify-center">
                   <span className="text-sm">{item.title}</span>
-                  <span className="text-sm"> Price: {formatMoney(Number(item.price * item.quantity), currency.code)}</span>
+                  <span className="text-sm"> Price: {formatMoney(Number(item.price * item.quantity), item.currencyCode)}</span>
                   <span className="text-sm">Size: {item.size.value}</span>
                   {isDenim(item.merchandise?.product) && (
                     <span className="text-xs mt-1">{MADE_TO_ORDER_NOTE}</span>
@@ -189,7 +188,7 @@ export default function SideCart() {
             <div className="mt-8 flex flex-col gap-4">
               <div className="flex justify-between">
                 <span className="text-lg">Sub Total:  </span>
-                <span>{formatMoney(Number(cartTotal), currency.code)}</span>
+                <span>{formatMoney(Number(cartTotal), cartCurrency)}</span>
               </div>
             </div>
             )}
@@ -204,7 +203,7 @@ export default function SideCart() {
           {/* Pinned footer: Checkout stays visible however many items are in the bag */}
           {cartItems.length > 0 && (
             <>
-            <p className="text-xl mx-auto mt-3 mb-3">Estimated Total: {formatMoney(Number(cartTotal), currency.code)} </p>
+            <p className="text-xl mx-auto mt-3 mb-3">Estimated Total: {formatMoney(Number(cartTotal), cartCurrency)} </p>
             <button
               type="button"
               className="mx-auto mb-5 shrink-0 checkout-button after:hidden"

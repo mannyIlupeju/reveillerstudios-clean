@@ -8,6 +8,7 @@ import ProductCategories from '@/app/shop/productCategories'
 import { collectionQuery, collectionParamQuery } from '@/lib/shopify/queries/queries';
 import Waitlist from '@/components/Waitlist/Waitlist';
 import { isShopOpen } from '@/utils/shopStatus/shopStatus';
+import { detectCountry } from '@/utils/detectCountry/detectCountry';
 
 // The root layout reads headers() for country detection, which makes
 // every route dynamic. Without this, Next tries to statically optimize
@@ -65,7 +66,8 @@ export default async function Page({params}: PageProps){
    }
 
    try {
-     const response = await client.request(collectionQuery, {variables: { handle:slug }})
+     const country = await detectCountry();
+     const response = await client.request(collectionQuery, {variables: { handle: slug, country }})
        
      const collection = response.data.collectionByHandle
      
