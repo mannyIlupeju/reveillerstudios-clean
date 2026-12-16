@@ -66,6 +66,7 @@ export default async function CartPage() {
                       vendor
                       title
                       handle
+                      collections(first: 10) { edges { node { title } } }
                     }
                   }
                 }

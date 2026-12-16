@@ -15,6 +15,7 @@ import { CartItem } from '../../../store/cartSlice';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
 import { useCurrency } from '../../Context/context/CurrencyContext';
 import { formatMoney } from '../../utils/formatMoney';
+import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 
 
 
@@ -85,7 +86,6 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
   const collectionItems = collectionItemSearch.filter((item:any) => item !== "All")
 
   const collectionItem = collectionItems[0]
-  const isDenim = collectionItems.includes('denims')
 
 
 
@@ -501,9 +501,9 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
           </AnimatePresence>
         </button>
 
-        {isDenim && (
+        {isDenim({ collections }) && (
           <p className="prodDetailsOptionsBox w-fit px-3 py-2 text-sm font-normal">
-            Made to order. Arrives in about 2 weeks.
+            {MADE_TO_ORDER_NOTE}
           </p>
         )}
 

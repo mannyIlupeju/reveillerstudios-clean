@@ -12,7 +12,8 @@ import {useEffect, useState} from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { RootState } from "../../../store/store";
 import { useCurrency } from '../../Context/context/CurrencyContext';
-import { formatMoney } from '../../utils/formatMoney';   
+import { formatMoney } from '../../utils/formatMoney';
+import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';   
 import Navigation from "../Navigation/Navigation";
 
 type LineEdge = {
@@ -36,7 +37,8 @@ type LineEdge = {
             product: {
                 handle:string,
                 vendor: string,
-                title:string,  
+                title:string,
+                collections?: { edges: { node: { title: string } }[] },
             },
         },
         quantity: number
@@ -108,7 +110,8 @@ export default function CartDisplay({cart}:CartProps){
                     product: {
                         title: edge.node.merchandise.product.title,
                         handle: edge.node.merchandise.product.handle,
-                        vendor: edge.node.merchandise.product.vendor
+                        vendor: edge.node.merchandise.product.vendor,
+                        collections: edge.node.merchandise.product.collections
                     }
                 },
                 attributes: edge.node.attributes
@@ -174,6 +177,9 @@ export default function CartDisplay({cart}:CartProps){
                         Price: {formatMoney(Number(item.price * item.quantity), currency.code)}
                         </p>
                         <p className="text-sm md:text-base text-gray-700">Size: {item.size.value}</p>
+                        {isDenim(item.merchandise?.product) && (
+                            <p className="text-sm text-gray-700 mt-1">{MADE_TO_ORDER_NOTE}</p>
+                        )}
                     </div>
 
                     {/* Quantity Controls */}

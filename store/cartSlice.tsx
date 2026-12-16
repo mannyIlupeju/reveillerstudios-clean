@@ -26,6 +26,7 @@ export interface CartItem {
       title: string;
       handle: string;
       vendor: string;
+      collections?: { edges: { node: { title: string } }[] };
     };
   };
   attributes: {

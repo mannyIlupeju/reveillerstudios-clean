@@ -2,8 +2,12 @@ import React, { useState, useEffect } from 'react';
 import SmsConsent from '@/components/SmsConsent/SmsConsent';
 import Link from 'next/link';
 import ConfirmationMessage from '../ResponseMessages/confirmationMessage';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useGlobalContext } from '../../Context/GlobalContext';
+import useIsMobile from '../../../hooks/useIsMobile';
+
+const POPUP_DELAY_MS = 20_000;
+const SEEN_KEY = 'hasSeenNewsletterPopup';
 
 type NewsletterProps = {
   /** If true, always open when mounted (ignore sessionStorage) */
@@ -13,7 +17,10 @@ type NewsletterProps = {
 };
 
 export default function Newsletter({ forceShowOnMount = false, onClose }: NewsletterProps) {
-  const { activeModal, setActiveModal } = useGlobalContext();
+  const { activeModal, setActiveModal, isCartOpen } = useGlobalContext();
+  const isMobile = useIsMobile(768);
+  const prefersReducedMotion = useReducedMotion();
+  const [delayPassed, setDelayPassed] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -35,12 +42,19 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
       return;
     }
 
-    const hasShownModal = sessionStorage.getItem("hasSeenNewsletterPopup");
-    if (!hasShownModal) {
-      setShowModal(true);
-      sessionStorage.setItem("hasSeenNewsletterPopup", "true");
-    }
+    // Once per visit, after a delay so visitors see the page first.
+    if (sessionStorage.getItem(SEEN_KEY)) return;
+    const timer = setTimeout(() => setDelayPassed(true), POPUP_DELAY_MS);
+    return () => clearTimeout(timer);
   }, [forceShowOnMount]);
+
+  // Open once the delay has passed, but never on top of the bag or another modal.
+  useEffect(() => {
+    if (!delayPassed || isCartOpen || activeModal) return;
+    sessionStorage.setItem(SEEN_KEY, "true");
+    setDelayPassed(false);
+    setShowModal(true);
+  }, [delayPassed, isCartOpen, activeModal]);
 
   // Scroll lock
   useEffect(() => {
@@ -71,8 +85,6 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
     }
   }, [showModal, showConfirmation, setActiveModal]);
 
-  if (!showModal && !showConfirmation) return null;
-
   // Helper to close modal (for X button, etc.)
   function closeModal() {
     setShowModal(false);
@@ -80,14 +92,9 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
   }
 
   async function submitRegistration(e?: React.FormEvent) {
-    console.log("clicked");
     if (e) e.preventDefault();
-    if (!userData.termsAgreed) {
-      alert("Please agree to the Terms of Service & Privacy Policy");
-      return;
-    }
     if (userData.smsConsent && !userData.phone.trim()) {
-      alert("Please enter a phone number to opt into SMS, or uncheck the SMS box");
+      setErrorMsg("Please enter a phone number to opt into SMS, or uncheck the SMS box.");
       return;
     }
     setStatus("loading");
@@ -100,10 +107,9 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
       });
       const data = await res.json();
       if (!res.ok) {
+        // Keep the form open so nothing typed is lost
         setErrorMsg(data?.error || "Registration failed");
         setStatus("error");
-        setShowConfirmation(true);
-        setShowModal(false);
       } else {
         setStatus("success");
         setShowConfirmation(true);
@@ -112,8 +118,6 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
     } catch (error) {
       setErrorMsg("Something went wrong. Please try again.");
       setStatus("error");
-      setShowConfirmation(true);
-      setShowModal(false);
     }
   }
 
@@ -125,24 +129,50 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
   return (
     <>
       <AnimatePresence>
-        {(status === "success" || status === "error") && showConfirmation && (
+        {status === "success" && showConfirmation && (
           <ConfirmationMessage
             key={status}
             status={status}
-            errorMsg={errorMsg}
             onClose={handleCloseConfirmation}
           />
         )}
       </AnimatePresence>
 
+      <AnimatePresence>
       {showModal && !showConfirmation && (
-        <>
-          <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-[60]"
-          onClick={closeModal} 
+        <motion.div
+          key="newsletter"
+          className="fixed inset-0 z-[70] flex items-end md:items-center justify-center md:p-4 text-zinc-900"
+          initial="hidden"
+          animate="visible"
+          exit="hidden"
+        >
+          <motion.div
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
+            transition={{ duration: 0.2 }}
+            onClick={closeModal}
           />
-          <main className="fixed md:-translate-y-[2rem] z-[70] translate-y-[1rem] text-zinc-900 inset-0 flex items-center justify-center md:top-22 top-6 p-4">
-          <div
-          className="w-[90vw] max-w-sm md:max-w-md subscriptionBox p-5 flex flex-col justify-center md:gap-5 gap-2 max-h-[90vh] overflow-y-auto"
+          {/* Phones: sheet that slides up from the bottom. Desktop: centred modal. */}
+          <motion.form
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="newsletter-heading"
+            onSubmit={submitRegistration}
+            variants={{
+              hidden: prefersReducedMotion
+                ? { opacity: 0 }
+                : isMobile
+                  ? { transform: 'translateY(100%)' }
+                  : { opacity: 0, transform: 'scale(0.96)' },
+              visible: prefersReducedMotion
+                ? { opacity: 1 }
+                : isMobile
+                  ? { transform: 'translateY(0%)' }
+                  : { opacity: 1, transform: 'scale(1)' },
+            }}
+            transition={{ duration: isMobile ? 0.3 : 0.2, ease: [0.32, 0.72, 0, 1] }}
+            className="relative w-full md:max-w-md subscriptionBox !rounded-b-none md:!rounded-b-2xl p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-5 flex flex-col md:gap-5 gap-3 max-h-[85dvh] overflow-y-auto"
           >
             <div className="flex justify-end button">
               <button
@@ -169,11 +199,10 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
               </button>
             </div>
             <div>
-              <h1 className="md:text-2xl text-xl font-semiBold items-center newsletter-heading">
+              <h1 id="newsletter-heading" className="md:text-2xl text-xl font-semiBold items-center newsletter-heading">
                 Join the Community
               </h1>
-              <p className="text-sm">
-                <br></br>
+              <p className="text-sm mt-2">
                 Sign up for updates on exclusive Drops and New Releases
               </p>
             </div>
@@ -188,7 +217,7 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                 }
                 required
                 placeholder="Full Name"
-                className="p-2 border border-zinc-400 text-zinc-800 rounded-md text-xs"
+                className="p-2 border border-zinc-400 text-zinc-800 rounded-md text-base md:text-xs"
               />
               <input
                 type="email"
@@ -200,7 +229,7 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                 }
                 required
                 placeholder="Email Address"
-                className="p-2 border text-xs border-zinc-400 rounded-md  text-zinc-800"
+                className="p-2 border text-base md:text-xs border-zinc-400 rounded-md  text-zinc-800"
               />
               <input
                 type="tel"
@@ -211,10 +240,10 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                   setUserData({ ...userData, phone: e.target.value })
                 }
                 placeholder="Phone Number (optional)"
-                className="p-2 border text-xs border-zinc-400 rounded-md  text-zinc-800"
+                className="p-2 border text-base md:text-xs border-zinc-400 rounded-md  text-zinc-800"
               />
             </div>
-            <form className="flex flex-col gap-2" onSubmit={submitRegistration}>
+            <div className="flex flex-col gap-2">
               <div className="flex justify-start gap-2">
                 <input
                   type="checkbox"
@@ -246,6 +275,7 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                     })
                   }
                   checked={userData.termsAgreed}
+                  required
                   value="termsAgreed"
                 />
                 <label htmlFor="termsAgreed" className="text-xs">
@@ -260,22 +290,23 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                 id="smsConsent"
                 checked={userData.smsConsent}
                 onChange={(checked) => setUserData({ ...userData, smsConsent: checked })}
-                className="text-[10px] text-zinc-600"
+                className="text-[10px] text-zinc-900"
               />
-            </form>
+            </div>
+            {errorMsg && (
+              <p role="alert" className="text-sm font-semibold">{errorMsg}</p>
+            )}
             <button
-              onClick={submitRegistration}
-              className="md:text-sm signUp-button mt-12 text-xs"
+              className="md:text-sm signUp-button text-xs"
               type="submit"
               disabled={status === "loading"}
             >
               {status === "loading" ? "Submitting…" : "Subscribe"}
             </button>
-          </div>
-        </main>
-      
-      </>
+          </motion.form>
+        </motion.div>
       )}
+      </AnimatePresence>
     </>
   );
 }

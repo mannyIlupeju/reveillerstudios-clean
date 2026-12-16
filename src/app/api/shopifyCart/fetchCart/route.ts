@@ -46,6 +46,7 @@ export async function POST(req: Request) {
                       vendor
                       title
                       handle
+                      collections(first: 10) { edges { node { title } } }
                     }
                   }
                 }

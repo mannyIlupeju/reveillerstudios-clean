@@ -14,6 +14,7 @@ import { removeCartItem, updateCartQty, refreshCart, handleCheckout} from "../..
 import useIsMobile from '../../../hooks/useIsMobile';
 import { useCurrency } from '../../Context/context/CurrencyContext';
 import { formatMoney } from '../../utils/formatMoney';
+import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 import ProdRecommendations from '../ProdRecommendations/ProdRecommendations';
 
 
@@ -137,6 +138,9 @@ export default function SideCart() {
                   <span className="text-sm">{item.title}</span>
                   <span className="text-sm"> Price: {formatMoney(Number(item.price * item.quantity), currency.code)}</span>
                   <span className="text-sm">Size: {item.size.value}</span>
+                  {isDenim(item.merchandise?.product) && (
+                    <span className="text-xs mt-1">{MADE_TO_ORDER_NOTE}</span>
+                  )}
                   <div className="flex w-fit mt-2 gap-2">
                     <button
                       className="disabled:opacity-50 hover:bg-gray-100 p-2"
