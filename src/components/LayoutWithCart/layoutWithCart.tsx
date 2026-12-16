@@ -5,7 +5,8 @@ import SideNav from '../SideNavDisplay/SideNav';
 import SideCart from '../SideCartDisplay/SideCart';
 import CountrySwitchModal from '../CountrySwitchModal/CountrySwitchModal';
 import BranddetailContainer from '../BrandDetailContainer/BranddetailContainer';
-import ShopContainer from '../ShopContainer/ShopContainer';
+import ShopContainer, { preloadCategories } from '../ShopContainer/ShopContainer';
+import { SheetBackdrop } from '../MobileSheet/MobileSheet';
 import { useGlobalContext } from '../../Context/GlobalContext';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence } from 'motion/react';
@@ -16,17 +17,17 @@ type Props = {
 };
 
 export default function LayoutWithCartClient({ children, detectedCountry }: Props) {
-  const { isCartOpen, setIsCartOpen, isMenuOpen, isShopHovered, setOpenMenu } = useGlobalContext();
+  const { isCartOpen, setIsCartOpen, isMenuOpen, isShopHovered, setIsShopHovered, setOpenMenu } = useGlobalContext();
   const pathname = usePathname();
   const [isMobile, setIsMobile] = useState(false);
 
   const isCartPage = pathname === '/cart';
   const isPasswordRoute = pathname === '/password';
 
-  // Detect if screen is mobile (< 1024px)
+  // Below 1280px the bottom nav is showing (it is xl:hidden), so its menus must work there
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 1024);
+      setIsMobile(window.innerWidth < 1280);
     };
 
     // Check on mount
@@ -38,16 +39,20 @@ export default function LayoutWithCartClient({ children, detectedCountry }: Prop
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Close ShopContainer when switching from mobile to desktop
+  // Fetch the Shop menu's links early so they're ready when it opens
   useEffect(() => {
-    if (!isMobile && isShopHovered) {
-      setOpenMenu(false); // Assuming this controls isShopHovered
-    }
-  }, [isMobile, isShopHovered, setOpenMenu]);
+    if (isMobile) preloadCategories();
+  }, [isMobile]);
 
-  // Handle body overflow when cart is open
+  // Only one sheet shows at a time
+  const showCart = isCartOpen && !isCartPage;
+  const showMenu = isMobile && isMenuOpen && !showCart;
+  const showShop = isMobile && isShopHovered && !showCart && !showMenu;
+  const sheetOpen = showCart || showMenu || showShop;
+
+  // Stop the page scrolling behind an open sheet
   useEffect(() => {
-    if (isCartOpen) {
+    if (sheetOpen) {
       document.body.style.overflowY = 'hidden';
       document.body.classList.add('overflow-hidden');
     } else {
@@ -59,16 +64,20 @@ export default function LayoutWithCartClient({ children, detectedCountry }: Prop
       document.body.style.overflowY = 'auto';
       document.body.classList.remove('overflow-hidden');
     };
-  }, [isCartOpen]);
+  }, [sheetOpen]);
 
-  // Close cart when navigating to cart page
+  const closeSheets = () => {
+    setIsCartOpen(false);
+    setOpenMenu(false);
+    setIsShopHovered(false);
+  };
+
+  // Close whatever is open when moving to another page
   useEffect(() => {
-    if (pathname === '/cart') {
-      setIsCartOpen(false);
-    }
-  }, [pathname, setIsCartOpen]);
-
-  const toggleMenu = () => setOpenMenu(!isMenuOpen);
+    setIsCartOpen(false);
+    setOpenMenu(false);
+    setIsShopHovered(false);
+  }, [pathname, setIsCartOpen, setOpenMenu, setIsShopHovered]);
 
   // Password route: minimal layout
   if (isPasswordRoute) {
@@ -77,28 +86,18 @@ export default function LayoutWithCartClient({ children, detectedCountry }: Prop
 
   return (
     <>
-      {isCartOpen && !isCartPage && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-60 z-30 blur-xl"
-          onClick={() => setIsCartOpen(false)}
-        />
-      )}
-      {isMenuOpen && !isCartOpen && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-60 z-30 blur-xl"
-          onClick={toggleMenu}
-        />
-      )}
+      <AnimatePresence>
+        {sheetOpen && <SheetBackdrop key="backdrop" onClick={closeSheets} />}
+      </AnimatePresence>
 
       <CountrySwitchModal detectedCountry={detectedCountry} />
 
       <main className="flex flex-col">{children}</main>
 
       <SideNav />
-      {isMenuOpen && !isCartOpen && <BranddetailContainer />}
-      {/* ShopContainer only shows on mobile */}
       <AnimatePresence>
-        {isMobile && isShopHovered && !isCartOpen && <ShopContainer />}
+        {showMenu && <BranddetailContainer key="menu" />}
+        {showShop && <ShopContainer key="shop" />}
       </AnimatePresence>
       {!isCartPage && <SideCart />}
     </>

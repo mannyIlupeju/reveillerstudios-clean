@@ -15,6 +15,7 @@ import useIsMobile from '../../../hooks/useIsMobile';
 import { useCurrency } from '../../Context/context/CurrencyContext';
 import { formatMoney } from '../../utils/formatMoney';
 import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
+import { sheetMotion, SHEET_POSITION } from '../MobileSheet/MobileSheet';
 import ProdRecommendations from '../ProdRecommendations/ProdRecommendations';
 
 
@@ -93,13 +94,17 @@ export default function SideCart() {
       {isCartOpen && (
         <motion.div
           key="sidecart"
-          initial={isMobile ? { y: '100%' } : { x: '100%' }}
-          animate={isMobile ? { y: 0 } : { x: 0 }}
-          exit={isMobile ? { y: '100%' } : { x: '100%' }}
-          transition={{ type: 'spring', bounce: 0.25, visualDuration: 0.28, ease: 'easeInOut' }}
+          {...(isMobile || prefersReducedMotion
+            ? sheetMotion(prefersReducedMotion)
+            : {
+                initial: { transform: 'translateX(100%)' },
+                animate: { transform: 'translateX(0%)' },
+                exit: { transform: 'translateX(100%)' },
+                transition: { duration: 0.25, ease: [0.32, 0.72, 0, 1] as const },
+              })}
           className={`
-            fixed z-30 shadow-lg flex flex-col glassBox transition overflow-x-hidden 
-            ${isMobile ? 'bottom-[85px] left-50 w-full max-h-[60vh]' : 'top-0 right-0 xl:w-[35vw]  h-screen'}
+            flex flex-col glassBox overflow-x-hidden
+            ${isMobile ? SHEET_POSITION : 'fixed z-30 shadow-lg top-0 right-0 xl:w-[35vw]  h-screen'}
             SideCart
           `}
         >

@@ -2,9 +2,9 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
 import { useGlobalContext } from '../../Context/GlobalContext';
 import { fetchCategories } from '@/utils/fetchCategories/fetchCategories';
+import MobileSheet, { sheetLinkClass } from '../MobileSheet/MobileSheet';
 
 type Category = {
   id: string;
@@ -12,75 +12,57 @@ type Category = {
   handle: string;
 };
 
+const ALL_PRODUCTS: Category[] = [{ id: 'all', title: 'All', handle: 'all' }];
+
+// Kept between openings so the menu has its links the moment it slides up.
+let loadedCategories: Category[] | null = null;
+let pendingCategories: Promise<Category[]> | null = null;
+
+export function preloadCategories(): Promise<Category[]> {
+  if (loadedCategories) return Promise.resolve(loadedCategories);
+  pendingCategories ??= fetchCategories().then((categories: Category[]) => {
+    if (categories.length) loadedCategories = categories;
+    pendingCategories = null;
+    return categories;
+  });
+  return pendingCategories;
+}
+
 export default function ShopContainer() {
-  const { isShopHovered, setIsShopHovered } = useGlobalContext();
-  const [allCategories, setAllCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const prefersReducedMotion = useReducedMotion();
+  const { setIsShopHovered } = useGlobalContext();
+  const [categories, setCategories] = useState<Category[] | null>(loadedCategories);
 
   useEffect(() => {
-    const loadCategories = async () => {
-      try {
-        setLoading(true);
-        const categories = await fetchCategories();
-        setAllCategories(categories);
-      } catch (error) {
-        console.error('Error fetching categories:', error);
-      } finally {
-        setLoading(false);
-      }
+    if (categories) return;
+    let cancelled = false;
+    preloadCategories().then((loaded) => {
+      // If Shopify didn't answer, still offer a way into the shop.
+      if (!cancelled) setCategories(loaded.length ? loaded : ALL_PRODUCTS);
+    });
+    return () => {
+      cancelled = true;
     };
-
-    loadCategories();
-  }, []);
-
-  const handleCloseMenu = () => setIsShopHovered(false);
-
-  const flyoutMotionProps = {
-    initial: { y: prefersReducedMotion ? 0 : '100%' },
-    animate: { y: 0 },
-    exit: { y: prefersReducedMotion ? 0 : '100%' },
-    transition: { type: 'spring' as const, bounce: 0.25, visualDuration: 0.28, ease: 'easeInOut' as const },
-  };
-
-  if (loading) {
-    return (
-      <motion.div
-        key="shop-flyout-loading"
-        {...flyoutMotionProps}
-        className="bottom-[85px] left-1/2 -translate-x-1/2 w-[95%] max-w-md max-h-[20vh] fixed z-30 shadow-lg flex items-center justify-center glassBox"
-      >
-        <p className="text-sm text-zinc-600">Loading categories...</p>
-      </motion.div>
-    );
-  }
-
-  if (!allCategories.length) {
-    return null;
-  }
+  }, [categories]);
 
   return (
-    <motion.div
-      key="shop-flyout-content"
-      {...flyoutMotionProps}
-      className="bottom-[85px] left-1/2 -translate-x-1/2 w-[95%] max-w-md max-h-[60vh] fixed z-30 shadow-lg overflow-y-auto overscroll-contain glassBox transition"
-    >
-      <div className="flex flex-col gap-2 p-4">
-        {allCategories.map((item) => {
-          const { id, title, handle } = item;
-
-          return (
+    <MobileSheet label="Shop categories">
+      {categories
+        ? categories.map(({ id, title, handle }) => (
             <Link
               key={id}
               href={`/shop/collections/${handle}`}
-              className="bg-orange w-fit p-2 rounded-lg xl:text-sm text-sm uppercase hover:text-zinc-900 text-zinc-800"
-              onClick={handleCloseMenu}
+              className={sheetLinkClass}
+              onClick={() => setIsShopHovered(false)}
             >
               {title}
             </Link>
-          );
-        })}
-      </div>
-    </motion.div>
+          ))
+        : // Same height as the real links, so nothing jumps when they arrive.
+          Array.from({ length: 8 }, (_, i) => (
+            <div key={i} className="flex items-center min-h-[44px] px-3" aria-hidden="true">
+              <span className="h-3 w-28 rounded bg-zinc-300" />
+            </div>
+          ))}
+    </MobileSheet>
   );
 }

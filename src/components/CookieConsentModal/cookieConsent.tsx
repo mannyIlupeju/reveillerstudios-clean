@@ -9,7 +9,7 @@ import { useGlobalContext } from '@/Context/GlobalContext';
 export default function CookieConsentModal() {
   const [showModal, setShowModal] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const { isCartOpen, activeModal } = useGlobalContext();
+  const { isCartOpen, isMenuOpen, isShopHovered, activeModal } = useGlobalContext();
   const isCartPage = usePathname() === '/cart';
 
   useEffect(() => {
@@ -29,8 +29,8 @@ export default function CookieConsentModal() {
 
   return (
     <AnimatePresence>
-      {/* Hidden on the cart page and while the bag or signup popup is open, so it never covers Checkout. */}
-      {showModal && !isCartOpen && !isCartPage && !activeModal && (
+      {/* Hidden on the cart page and while the bag, a menu or the signup popup is open, so it never covers them. */}
+      {showModal && !isCartOpen && !isMenuOpen && !isShopHovered && !isCartPage && !activeModal && (
         <motion.div
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
           animate={{ opacity: 1, y: 0 }}
