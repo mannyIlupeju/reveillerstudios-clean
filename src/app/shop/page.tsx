@@ -9,7 +9,7 @@ import ProductGrid from './ProductGrid';
 import ProductCategories from './productCategories';
 import Waitlist from '@/components/Waitlist/Waitlist';
 import { isShopOpen } from '@/utils/shopStatus/shopStatus';
-import { detectCountry } from '@/utils/detectCountry/detectCountry';
+import { fetchForVisitor } from '@/utils/detectCountry/detectCountry';
 
 // 1️⃣ Force per-request SSR
 export const dynamic = 'force-dynamic';
@@ -34,17 +34,17 @@ export const metadata: Metadata = {
 
 
 const Page = async () => {
-  // 2️⃣ Detect country from cookie or header
-
   if (!isShopOpen) {
     return <Waitlist />
   }
 
   
-  const country = await detectCountry();
-
-  // 3️⃣ Pass country into your fetch helpers
-  const products = await fetchProducts(country);
+  // 2️⃣ Fetch products priced for the visitor's country
+  const products = (
+    await fetchForVisitor(async (country) =>
+      (await fetchProducts(country)).map((edge: any) => edge.node)
+    )
+  ).map((node: any) => ({ node }));
   const collections = await fetchCategories();
 
 

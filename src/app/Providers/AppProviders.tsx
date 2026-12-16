@@ -8,7 +8,6 @@ import { GlobalProvider } from '../../Context/GlobalContext';
 import { Provider } from 'react-redux';
 import { store, persistor } from '../../../store/store';
 import { PersistGate } from 'redux-persist/integration/react';
-import { CurrencyProvider } from '../../Context/context/CurrencyContext';
 import { FoldersProvider } from '../../Context/context/FoldersContext';
 import Image from 'next/image';
 
@@ -32,17 +31,15 @@ export default function AppProviders({ children }: { children: ReactNode }) {
         }
         persistor={persistor}
       >
-        <CurrencyProvider>
-          <FoldersProvider>
-            <GlobalProvider>
-              <LoadingProvider>
-                <CanvasProvider>
-                  {children}
-                </CanvasProvider>
-              </LoadingProvider>
-            </GlobalProvider>
-          </FoldersProvider>
-        </CurrencyProvider>
+        <FoldersProvider>
+          <GlobalProvider>
+            <LoadingProvider>
+              <CanvasProvider>
+                {children}
+              </CanvasProvider>
+            </LoadingProvider>
+          </GlobalProvider>
+        </FoldersProvider>
       </PersistGate>
     </Provider>
   );

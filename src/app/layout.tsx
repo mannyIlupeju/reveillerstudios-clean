@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { CountryProvider } from '@/Context/context/CountryContext';
 import { detectCountry } from '@/utils/detectCountry/detectCountry';
 import AppProviders from './Providers/AppProviders';
 import PostHogProvider from './Providers/PostHogProvider';
@@ -78,9 +79,11 @@ export default async function RootLayout({
           <PostHogPageView />
           <ScrollManager/>
           <CookieConsentModal />
-          <LayoutWithCart detectedCountry={country}>
-            {children}
-          </LayoutWithCart>
+          <CountryProvider country={country}>
+            <LayoutWithCart>
+              {children}
+            </LayoutWithCart>
+          </CountryProvider>
         </AppProviders>
       </PostHogProvider>
       </body>

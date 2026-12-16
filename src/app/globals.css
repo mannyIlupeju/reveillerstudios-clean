@@ -558,10 +558,10 @@ font-weight: 400;
   --glow-color: rgb(59, 242, 59);
   --glow-spread-color: rgba(7, 7, 7, 0.278);
   --enhanced-glow-color: rgb(208, 255, 206);
-  --btn-color: rgba(108, 192, 12, 0.641);
+  --btn-color: rgb(59, 242, 59);
   border: .25em solid var(--glow-color);
   padding: 1em 3em;
-  color: var(--glow-color);
+  color: #0a0a0a;
   font-size: 1.02rem;
   font-weight: bold;
   background-color: var(--btn-color);
@@ -570,7 +570,6 @@ font-weight: 400;
   box-shadow: 0 0 1em .25em var(--glow-color),
         0 0 4em 1em var(--glow-spread-color),
         inset 0 0 .75em .25em var(--glow-color);
-  text-shadow: 0 0 .5em var(--glow-color);
   position: relative;
   transition: all 0.3s;
   }
@@ -590,8 +589,7 @@ font-weight: 400;
 }
 
 .checkout-button:hover {
-  color: var(--btn-color);
-  background-color: var(--glow-color);
+  background-color: var(--enhanced-glow-color);
   box-shadow: 0 0 1em .25em var(--glow-color),
         0 0 4em 2em var(--glow-spread-color),
         inset 0 0 .75em .25em var(--glow-color);

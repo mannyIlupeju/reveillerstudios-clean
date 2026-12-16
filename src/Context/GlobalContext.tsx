@@ -94,8 +94,8 @@ type GlobalContextType = {
   // Coordinates full-screen popups (newsletter signup, country switch) so
   // only one is ever visible at a time -- whichever claims this first wins,
   // everything else waits until it releases.
-  activeModal: 'newsletter' | 'country' | null;
-  setActiveModal: React.Dispatch<React.SetStateAction<'newsletter' | 'country' | null>>;
+  activeModal: 'newsletter' | null;
+  setActiveModal: React.Dispatch<React.SetStateAction<'newsletter' | null>>;
 };
 
 
@@ -132,7 +132,7 @@ export const GlobalProvider: React.FC<ProviderProps> = ({ children }) => {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [recommendedItems, setRecommendedItems] = useState<any[]>([]);
-  const [activeModal, setActiveModal] = useState<'newsletter' | 'country' | null>(null);
+  const [activeModal, setActiveModal] = useState<'newsletter' | null>(null);
 
 
 
