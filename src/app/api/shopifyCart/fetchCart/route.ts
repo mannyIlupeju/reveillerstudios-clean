@@ -1,6 +1,7 @@
 import fetch from 'node-fetch';
 import { NextResponse } from 'next/server';
 import { detectCountry } from '@/utils/detectCountry/detectCountry';
+import { matchCartCountry } from '@/utils/matchCartCountry';
 
 export async function POST(req: Request) {
   console.log("Incoming request method:", req.method);
@@ -15,8 +16,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing cartId" }, { status: 400 });
     }
 
-    // Resolve visitor country: cookie override, then IP header
     const country = await detectCountry();
+    await matchCartCountry(cartId, country);
 
     const query = `
       query cartQuery($cartId: ID!, $country: CountryCode)

@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import CartDisplay from '../../components/CartDisplay/cartDisplay';
 import Link from 'next/link';
 import { detectCountry } from '@/utils/detectCountry/detectCountry';
+import { matchCartCountry } from '@/utils/matchCartCountry';
 import { getProductRecommendations } from '../shop/prodRecommendations';
 
 export const dynamic = 'force-dynamic';
@@ -34,6 +35,8 @@ export default async function CartPage() {
         </main>
       );
     }
+
+    await matchCartCountry(cartId, country);
 
     const query = `
       query cartQuery($cartId: ID!, $country: CountryCode) 
