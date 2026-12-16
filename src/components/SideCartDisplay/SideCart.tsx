@@ -6,6 +6,7 @@ import { IoCloseOutline } from "react-icons/io5";
 import { FaMinus, FaPlus } from 'react-icons/fa';
 import {motion, AnimatePresence, useReducedMotion} from "motion/react";
 import Image from "next/image"
+import Link from 'next/link'
 import { useGlobalContext } from '../../Context/GlobalContext';
 import { RootState } from "../../../store/store";
 import {useSelector, useDispatch} from 'react-redux'
@@ -120,7 +121,7 @@ export default function SideCart() {
           <div className="flex-col flex-1 overflow-auto p-6 justify-center gap-8">
             <div className="flex flex-col gap-12">
             <AnimatePresence initial={false}>
-            {cartItems.length !== 0 ? cartItems.map((item) => (
+            {cartItems.map((item) => (
               <motion.div
                 key={item.id}
                 layout
@@ -170,15 +171,28 @@ export default function SideCart() {
                   </button>
                 </div>
               </motion.div>
-            )) : 'Your Cart is Empty.'}
+            ))}
             </AnimatePresence>
             </div>
+            {cartItems.length === 0 ? (
+              <div className="flex flex-col items-center gap-4 py-6">
+                <p>Your bag is empty.</p>
+                <Link
+                  href="/shop"
+                  onClick={handleCloseCart}
+                  className="flex items-center min-h-[44px] px-6 rounded-lg bg-zinc-800 text-white text-sm"
+                >
+                  Shop all
+                </Link>
+              </div>
+            ) : (
             <div className="mt-8 flex flex-col gap-4">
               <div className="flex justify-between">
                 <span className="text-lg">Sub Total:  </span>
                 <span>{formatMoney(Number(cartTotal), currency.code)}</span>
               </div>
             </div>
+            )}
           {cartItems.length > 0 && (
             <div className="mt-32">
               <h2 className="text-lg">You might want to check these out:</h2>
@@ -188,8 +202,9 @@ export default function SideCart() {
           </div>
 
           {/* Pinned footer: Checkout stays visible however many items are in the bag */}
-          <p className="text-xl mx-auto mt-3 mb-3">Estimated Total: {formatMoney(Number(cartTotal), currency.code)} </p>
           {cartItems.length > 0 && (
+            <>
+            <p className="text-xl mx-auto mt-3 mb-3">Estimated Total: {formatMoney(Number(cartTotal), currency.code)} </p>
             <button
               type="button"
               className="mx-auto mb-5 shrink-0 checkout-button after:hidden"
@@ -197,13 +212,14 @@ export default function SideCart() {
             >
               Checkout
             </button>
-          )}
           <button
             className="bg-zinc-800 w-full text-white p-4 mx-auto"
             onClick={handleGoToCart}
           >
             <h1>VIEW BAG</h1>
           </button>
+            </>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

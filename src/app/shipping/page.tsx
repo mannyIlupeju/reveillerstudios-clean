@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Shipping & Returns',
-  description: 'Shipping timelines, carriers, and return policy for Reveiller Studios orders.',
+  description: 'Shipping rates, delivery times and return policy for Reveiller Studios orders to Canada, the US and the UK.',
   alternates: { canonical: 'https://www.reveillerstudios.com/shipping' },
 };
 
@@ -13,20 +13,40 @@ export default function ShippingAndReturns() {
       <div className="shipping-policy mb-12">
         <h2 className="text-2xl font-bold mb-6">Shipping &amp; Return Policy</h2>
 
-        <h3 className="text-lg font-semibold mt-6 mb-2">Local Shipping</h3>
-        <p className="mb-2">We offer local shipping exclusively to <strong>Winnipeg &amp; Toronto</strong>.</p>
+        <p className="mb-4">
+          We ship to <strong>Canada, the United States and the United Kingdom</strong>.
+        </p>
+
+        <h3 className="text-lg font-semibold mt-6 mb-2">Shipping Rates</h3>
+        <div className="overflow-x-auto mb-4">
+          <table className="w-full max-w-xl">
+            <thead>
+              <tr>
+                <th scope="col">Destination</th>
+                <th scope="col">Standard</th>
+                <th scope="col">Orders $200 and over</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Canada</td><td>CA$10</td><td>Free</td></tr>
+              <tr><td>United States</td><td>US$25</td><td>US$20</td></tr>
+              <tr><td>United Kingdom</td><td>CA$22</td><td>CA$22</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mb-4">The $200 amount is in Canadian dollars for Canada and US dollars for the United States.</p>
+
+        <h3 className="text-lg font-semibold mt-6 mb-2">Delivery Times</h3>
         <ul className="list-disc pl-6 mb-4">
-          <li><strong>Standard Items:</strong> 8–9 business days</li>
+          <li><strong>Standard items within Canada:</strong> 8–9 business days</li>
           <li><strong>Denim (made to order):</strong> about 2 weeks</li>
           <li><strong>Other Cut &amp; Sew Products:</strong> 2–4 weeks</li>
         </ul>
 
         <h3 className="text-lg font-semibold mt-6 mb-2">International Shipping</h3>
         <p className="mb-2">
-          Carriers include DHL Worldwide, FedEx International, UPS International,
-          Royal Mail (UK), or DPD Standard (Europe). We ship to most countries
-          worldwide <strong>excluding</strong> Cuba, Iran, Indonesia, North Korea,
-          Syria, Ukraine, Russia, Venezuela, and Belarus.
+          Carriers include DHL Worldwide, FedEx International, UPS International
+          and Royal Mail (UK).
         </p>
         <p className="mb-4">
           Applicable duties and import taxes are calculated at checkout. Once your
