@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useGlobalContext } from '../../Context/GlobalContext';
 import NewsletterFooter from '../NewsletterFooter/Newsletterfooter';
 import ScrambleLink from '../ScrambleLink/ScrambleLink';
+import CountryPicker from '../CountryPicker/CountryPicker';
 
 
 
@@ -80,6 +81,7 @@ export default function Footer() {
                         </div>
                     </div>
 
+                    <CountryPicker />
                 </div>
           <NewsletterFooter/>
           </section>

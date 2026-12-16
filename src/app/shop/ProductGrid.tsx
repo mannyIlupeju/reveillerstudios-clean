@@ -2,7 +2,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { formatMoney } from '../../utils/formatMoney';
+import { formatPrice } from '../../utils/formatMoney';
 
 type Item = {
   id: string;
@@ -22,6 +22,7 @@ type Item = {
       amount: string;
       currencyCode: string;
     };
+    canadianPrice?: { amount: string; currencyCode: string };
   };
   variants: {
     edges: Array<{
@@ -119,10 +120,7 @@ export default function ProductGrid({ items, isProductGrid = true }: Props) {
             <div className="text-center xl:text-sm text-xs font-satoshi flex flex-col justify-center gap-2 font-light -mt-4 productTitleBox w-full p-2">
               <h1>{item.title}</h1>
               <span>
-                {formatMoney(
-                  Number(item.priceRange.minVariantPrice.amount),
-                  item.priceRange.minVariantPrice.currencyCode
-                )}
+                {formatPrice(item.priceRange)}
               </span>
             </div>
           </Link>

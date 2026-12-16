@@ -2,7 +2,7 @@ import React, {useState} from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useGlobalContext } from '../../Context/GlobalContext'
-import { formatMoney } from '../../utils/formatMoney'
+import { formatPrice } from '../../utils/formatMoney'
 
 function ProdRecommendations({recommendations}:any) {
    const {allLoaded, setAllLoaded, loadedImages, setLoadedImages} = useGlobalContext();
@@ -46,7 +46,7 @@ function ProdRecommendations({recommendations}:any) {
 
                     {item.priceRange ? (
                       <p className="text-sm">
-                      {formatMoney(Number(item.priceRange.minVariantPrice.amount), item.priceRange.minVariantPrice.currencyCode)}
+                      {formatPrice(item.priceRange)}
                       </p>
                     ) : (
                       <div className="h-5 bg-gray-300 rounded w-[100px] animate-pulse" />

@@ -1,58 +1,42 @@
-import fetch from 'node-fetch'
 import { NextResponse } from 'next/server';
+import client from '@/lib/shopify/shopify-client/shopify-client';
+import { detectCountry } from '@/utils/detectCountry/detectCountry';
 
+// A bag keeps the country it was created with. Setting it again here means
+// checkout opens in the same currency the visitor has just been shown, even if
+// they changed country after adding their first item.
+const setCartCountry = `
+  mutation setCartCountry($cartId: ID!, $country: CountryCode!) {
+    cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: { countryCode: $country }) {
+      cart { checkoutUrl }
+    }
+  }
+`;
+
+const checkoutUrlQuery = `
+  query checkoutURL($cartId: ID!) {
+    cart(id: $cartId) { checkoutUrl }
+  }
+`;
 
 export async function POST(req: Request) {
-    const body = await req.json();
+  const { cartId } = await req.json();
 
-    const {cartId} = body;
+  try {
+    const country = await detectCountry();
+    const updated = await client.request(setCartCountry, { variables: { cartId, country } });
+    let cart = updated.data?.cartBuyerIdentityUpdate?.cart;
 
-
-    try {
-        const query = `
-            query checkoutURL($cartId: ID!) {
-                cart(id: $cartId) {
-                    checkoutUrl
-                }
-            }
-        `;
-
-        const response = await fetch(`https://${process.env.SHOPIFY_DOMAIN}/api/${process.env.SHOPIFY_API_VERSION}/graphql.json`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-Shopify-Storefront-Access-Token": `${process.env.NEXT_PUBLIC_SHOPIFY_PUBLIC}`,
-            },
-            body: JSON.stringify({
-                query,
-                variables: { cartId },
-            }),
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const data = await response.json()
-
-         if (data.errors) {
-            return NextResponse.json(
-                { error: data.errors[0].message },
-                { status: 400 }
-            )
-        }
-
-        return NextResponse.json(data)
-    } catch(error){
-        console.error("Error checking out:", error)
-        return NextResponse.json(
-            { error: "Failed to checkout" },
-            { status: 500 }
-        )
+    // Never block a sale because the country couldn't be updated
+    if (!cart) {
+      console.error('Could not set cart country:', updated.errors);
+      const current = await client.request(checkoutUrlQuery, { variables: { cartId } });
+      cart = current.data?.cart;
     }
 
-
-
-
-
+    return NextResponse.json({ data: { cart: cart ?? null } });
+  } catch (error) {
+    console.error('Error checking out:', error);
+    return NextResponse.json({ error: 'Failed to checkout' }, { status: 500 });
+  }
 }

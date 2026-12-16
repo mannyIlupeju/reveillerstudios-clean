@@ -1,10 +1,8 @@
 'use client';
 
-import type { CountryCode } from '@/utils/detectCountry/detectCountry';
 import React, { useEffect, useState } from 'react';
 import SideNav from '../SideNavDisplay/SideNav';
 import SideCart from '../SideCartDisplay/SideCart';
-import CountrySwitchModal from '../CountrySwitchModal/CountrySwitchModal';
 import BranddetailContainer from '../BrandDetailContainer/BranddetailContainer';
 import ShopContainer, { preloadCategories } from '../ShopContainer/ShopContainer';
 import { SheetBackdrop } from '../MobileSheet/MobileSheet';
@@ -14,10 +12,9 @@ import { AnimatePresence } from 'motion/react';
 
 type Props = {
   children: React.ReactNode;
-  detectedCountry: CountryCode;
 };
 
-export default function LayoutWithCartClient({ children, detectedCountry }: Props) {
+export default function LayoutWithCartClient({ children }: Props) {
   const { isCartOpen, setIsCartOpen, isMenuOpen, isShopHovered, setIsShopHovered, setOpenMenu } = useGlobalContext();
   const pathname = usePathname();
   const [isMobile, setIsMobile] = useState(false);
@@ -90,8 +87,6 @@ export default function LayoutWithCartClient({ children, detectedCountry }: Prop
       <AnimatePresence>
         {sheetOpen && <SheetBackdrop key="backdrop" onClick={closeSheets} />}
       </AnimatePresence>
-
-      <CountrySwitchModal detectedCountry={detectedCountry} />
 
       <main className="flex flex-col">{children}</main>
 

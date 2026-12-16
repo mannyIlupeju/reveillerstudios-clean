@@ -13,7 +13,7 @@ import { setLoading, setError } from '../../../store/cartSlice';
 import type { RootState } from '../../../store/store';
 import { CartItem } from '../../../store/cartSlice';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
-import { formatMoney } from '../../utils/formatMoney';
+import { formatPrice } from '../../utils/formatMoney';
 import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 
 
@@ -394,7 +394,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     <aside className='xl:absolute xl:z-1 xl:top-12 xl:text-lg xl:mx-0 mx-2 xl:ml-4 text-sm flex justify-items-center flex-col w-fit gap-5 font-bold cursor-pointer'>
       <div className='prodDetailsOptionsBox p-3 xl:text-xl lg:text-lg text-sm flex gap-10 w-2xl rounded-lg border-black'>
         <p className='text-lg font-extra bold'>{title}</p>
-        <p className="flex items-center text-sm">{formatMoney(Number(productPrice), productCurrency)}</p>
+        <p className="flex items-center text-sm">{formatPrice(priceRange)}</p>
       </div>
 
       <section className="flex flex-col">
