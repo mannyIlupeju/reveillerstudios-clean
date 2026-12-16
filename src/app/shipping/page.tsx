@@ -79,7 +79,7 @@ export default function ShippingAndReturns() {
         <h3 className="text-lg font-semibold mt-6 mb-2">Return Process</h3>
         <ol className="list-decimal pl-6 mb-4">
           <li>
-            <strong>Request Authorization:</strong> Email <a href="mailto:reveillerstudios@outlook.com">reveillerstudios@outlook.com</a> with your order number and reason for return.
+            <strong>Request Authorization:</strong> Email <a href="mailto:contact@reveillerstudios.com">contact@reveillerstudios.com</a> with your order number and reason for return.
           </li>
           <li>
             <strong>Ship Back:</strong> Once approved, ship the item back at your expense.
