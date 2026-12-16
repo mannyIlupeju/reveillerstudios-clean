@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useGlobalContext } from '../../Context/GlobalContext';
 import useIsMobile from '../../../hooks/useIsMobile';
 
-const POPUP_DELAY_MS = 20_000;
+const POPUP_DELAY_MS = 5_000;
 const SEEN_KEY = 'hasSeenNewsletterPopup';
 
 type NewsletterProps = {
