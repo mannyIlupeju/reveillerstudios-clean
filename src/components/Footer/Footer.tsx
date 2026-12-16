@@ -33,7 +33,7 @@ export default function Footer() {
                         <span>All Contents of this website are the property of Reveiller Studios.<br></br> No Part of this site, including all text and images may be reproduced in any form without the prior written consent of Reveiller Studios.</span>
                         <p className="mt-2">
                             Reveiller Studios<br />
-                            376 Donald Street, Winnipeg, MB R3B 2J2, Canada<br />
+                            70 Princess Street, Toronto, ON M5A 0X6, Canada<br />
                             <a href="mailto:contact@reveillerstudios.com" className="footer-link">contact@reveillerstudios.com</a>
                         </p>
                         <span className="items-center">© {timeState.currentYear} Reveiller Studios</span>
