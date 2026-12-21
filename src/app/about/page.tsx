@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     url: "https://www.reveillerstudios.com/about",
     title: "About Reveiller Studios",
     description:
-      "Toronto streetwear label crafting limited runs with quality fabrics.",
+      "Fashion label crafting limited runs with quality fabrics.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Reveiller Studios" }],
     siteName: "Reveiller Studios",
   },
   twitter: {
     card: "summary_large_image",
     title: "About Reveiller Studios",
-    description: "Toronto streetwear label crafting limited runs.",
+    description: "Fashion label crafting limited runs.",
     images: ["/og.png"],
   },
 };
@@ -34,14 +34,6 @@ export default function AboutPage() {
     url: "https://www.reveillerstudios.com",
     logo: "https://www.reveillerstudios.com/og.png",
     foundingDate: "2023",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "70 Princess Street",
-      addressLocality: "Toronto",
-      addressRegion: "ON",
-      postalCode: "M5A 0X6",
-      addressCountry: "CA"
-    },
     sameAs: [
       "https://www.instagram.com/reveillerstudios",
       "https://www.tiktok.com/@reveillerstudios",

@@ -64,7 +64,7 @@ export default function TermsOfService() {
       </section>
       <section>
         <h2>10. Governing Law</h2>
-        <p>These Terms shall be governed and construed in accordance with the laws of <strong>Ontario, Canada</strong>, without regard to its conflict of law provisions. You agree to submit to the personal and exclusive jurisdiction of the courts located in <strong>Ontario, Canada</strong>.</p>
+        <p>These Terms shall be governed and construed in accordance with the laws of <strong>Canada</strong>, without regard to its conflict of law provisions. You agree to submit to the personal and exclusive jurisdiction of the courts of <strong>Canada</strong>.</p>
       </section>
       <section>
         <h2>11. Severability</h2>
@@ -79,7 +79,6 @@ export default function TermsOfService() {
         <p>If you have any questions about these Terms, please contact us at:</p>
         <address>
           <strong>Reveiller Studios</strong><br />
-          70 Princess Street, Toronto, ON M5A 0X6, Canada<br />
           Email: <a href="mailto:contact@reveillerstudios.com">contact@reveillerstudios.com</a><br />
         </address>
         <p>

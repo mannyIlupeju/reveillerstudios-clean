@@ -25,7 +25,6 @@ function Page() {
 
       <div className="mt-6 text-center">
         <p>Reveiller Studios</p>
-        <p>70 Princess Street, Toronto, ON M5A 0X6, Canada</p>
       </div>
 
     </main>

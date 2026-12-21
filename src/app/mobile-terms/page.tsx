@@ -68,17 +68,14 @@ export default function MobileTermsOfService() {
             </p>
 
             <p>
-              For Service support or assistance, send a request by email to{' '}
+              For help, reply HELP to any message you receive from us. For Service
+              support or assistance, you can also send a request by email to{' '}
               <a
                 href="mailto:contact@reveillerstudios.com"
                 className="text-blue-600 hover:underline"
               >
                 contact@reveillerstudios.com
               </a>.
-            </p>
-
-            <p>
-              Reveiller Studios, 70 Princess Street, Toronto, ON M5A 0X6, Canada.
             </p>
 
             <p>

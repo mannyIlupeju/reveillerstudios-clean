@@ -68,6 +68,8 @@ type GlobalContextType = {
   setIsCartOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setOpenSideCart: React.Dispatch<React.SetStateAction<boolean>>;
   isShopHovered: boolean;
+  isCurrencyOpen: boolean;
+  setIsCurrencyOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setIsShopHovered: React.Dispatch<React.SetStateAction<boolean>>;
   toggleCart:()=>void;
   setIsLoginClick:React.Dispatch<React.SetStateAction<boolean>>;
@@ -119,6 +121,7 @@ export const GlobalProvider: React.FC<ProviderProps> = ({ children }) => {
   const [allLoaded, setAllLoaded] = useState(false)
   const [isHovered, setIsItemHovered] = useState<boolean | null>(null)
   const [isShopHovered, setIsShopHovered] = useState<boolean>(false)
+  const [isCurrencyOpen, setIsCurrencyOpen] = useState<boolean>(false)
   const [loginClicked, setIsLoginClick] = useState<boolean>(false)
   const [registerClicked, setIsRegisterClick] = useState<boolean>(false)
   const [isMenuOpen, setOpenMenu] = useState<boolean>(false)
@@ -221,6 +224,8 @@ export const GlobalProvider: React.FC<ProviderProps> = ({ children }) => {
         isMenuOpen,
         setOpenMenu,
         isShopHovered,
+        isCurrencyOpen,
+        setIsCurrencyOpen,
         setIsShopHovered,
         toggleMenu,
         setOpenSideCart,

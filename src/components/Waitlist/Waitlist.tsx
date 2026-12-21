@@ -12,7 +12,7 @@ interface WaitlistProps {
 // ShopWaitlistForm, which also carries the background image.
 export default function Waitlist({ heading, message }: WaitlistProps) {
   return (
-    <main className="flex items-center justify-center min-h-screen px-4">
+    <main className="flex items-center justify-center min-h-screen px-4 bg-black">
       <ShopWaitlistForm heading={heading} message={message} />
     </main>
   );

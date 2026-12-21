@@ -17,7 +17,7 @@ type NewsletterProps = {
 };
 
 export default function Newsletter({ forceShowOnMount = false, onClose }: NewsletterProps) {
-  const { activeModal, setActiveModal, isCartOpen, isMenuOpen, isShopHovered } = useGlobalContext();
+  const { activeModal, setActiveModal, isCartOpen, isMenuOpen, isShopHovered, isCurrencyOpen } = useGlobalContext();
   const isMobile = useIsMobile(768);
   const prefersReducedMotion = useReducedMotion();
   const [delayPassed, setDelayPassed] = useState(false);
@@ -50,11 +50,11 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
 
   // Open once the delay has passed, but never on top of the bag, a menu or another modal.
   useEffect(() => {
-    if (!delayPassed || isCartOpen || isMenuOpen || isShopHovered || activeModal) return;
+    if (!delayPassed || isCartOpen || isMenuOpen || isShopHovered || isCurrencyOpen || activeModal) return;
     sessionStorage.setItem(SEEN_KEY, "true");
     setDelayPassed(false);
     setShowModal(true);
-  }, [delayPassed, isCartOpen, isMenuOpen, isShopHovered, activeModal]);
+  }, [delayPassed, isCartOpen, isMenuOpen, isShopHovered, isCurrencyOpen, activeModal]);
 
   // Scroll lock
   useEffect(() => {
