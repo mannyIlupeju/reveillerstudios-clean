@@ -7,7 +7,8 @@ import { useCountry } from '../../Context/context/CountryContext';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
 import { COUNTRY_COOKIE, STORE_COUNTRIES } from '../../utils/storeCountries';
 
-export default function CountryPicker() {
+// Sits in the nav bars. Use className for colour and size.
+export default function CountryPicker({ className = '' }: { className?: string }) {
   const country = useCountry();
   const router = useRouter();
   const dispatch = useDispatch();
@@ -25,16 +26,16 @@ export default function CountryPicker() {
   };
 
   return (
-    <label className="flex flex-col gap-2 w-fit">
-      Country and currency
+    <label className="flex items-center">
+      <span className="sr-only">Country and currency</span>
       <select
         value={picked ?? country}
         onChange={(e) => changeCountry(e.target.value)}
         aria-busy={isPending}
-        className="min-h-11 rounded-md border border-zinc-500 bg-transparent px-3 text-base text-zinc-100"
+        className={`country-picker ${className}`}
       >
-        {STORE_COUNTRIES.map(({ code, label }) => (
-          <option key={code} value={code} className="text-black">
+        {STORE_COUNTRIES.map(({ code, label, name }) => (
+          <option key={code} value={code} title={name}>
             {label}
           </option>
         ))}

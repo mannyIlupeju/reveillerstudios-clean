@@ -944,3 +944,21 @@ th {
 
 }
 
+
+/* Currency picker in the nav bars: form fields don't pick up the site's
+   font on their own, so they're told to here */
+.country-picker {
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0.5rem 0.25rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.country-picker option {
+  font-family: 'termina', sans-serif;
+  color: #000;
+  text-transform: none;
+}

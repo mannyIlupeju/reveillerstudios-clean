@@ -1,8 +1,8 @@
 // The countries the store ships to. Each has its own Shopify market and currency.
 export const STORE_COUNTRIES = [
-  { code: 'CA', label: 'Canada (CA$)' },
-  { code: 'US', label: 'United States (US$)' },
-  { code: 'GB', label: 'United Kingdom (£)' },
+  { code: 'CA', label: 'CAD $', name: 'Canada' },
+  { code: 'US', label: 'USD $', name: 'United States' },
+  { code: 'GB', label: 'GBP £', name: 'United Kingdom' },
 ] as const;
 
 export type CountryCode = (typeof STORE_COUNTRIES)[number]['code'];
