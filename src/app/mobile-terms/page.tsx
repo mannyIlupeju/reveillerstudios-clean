@@ -78,7 +78,7 @@ export default function MobileTermsOfService() {
             </p>
 
             <p>
-              Reveiller Studios, 70 Princess Street, Toronto, ON M5A 0X6, Canada.
+              Reveiller Studios, 376 Donald Street, Winnipeg, MB R3B 2J2, Canada.
             </p>
 
             <p>
