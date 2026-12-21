@@ -5,10 +5,9 @@ import { useDispatch } from 'react-redux';
 import Cookies from 'js-cookie';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useCountry } from '../../Context/context/CountryContext';
-import { useGlobalContext } from '../../Context/GlobalContext';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
 import { COUNTRY_COOKIE, STORE_COUNTRIES } from '../../utils/storeCountries';
-import MobileSheet, { sheetLinkClass } from '../MobileSheet/MobileSheet';
+import { sheetLinkClass } from '../MobileSheet/MobileSheet';
 
 // Saves the visitor's choice and reprices the page and bag in place.
 function useCurrencyChoice() {
@@ -97,13 +96,15 @@ export default function CurrencyMenu() {
   );
 }
 
-// Phones: the same choices in a sheet that slides up from the bottom bar.
-export function CurrencySheet() {
+// Phones: the same choices, listed under "Currency" in the logo menu sheet.
+export function CurrencyOptions({ onPicked }: { onPicked?: () => void }) {
   const { selected, choose } = useCurrencyChoice();
-  const { setIsCurrencyOpen } = useGlobalContext();
 
   return (
-    <MobileSheet label="Currency">
+    <div role="group" aria-labelledby="currency-heading">
+      <p id="currency-heading" className="px-3 pt-3 pb-1 text-[11px] uppercase tracking-wider text-zinc-500">
+        Currency
+      </p>
       {STORE_COUNTRIES.map(({ code, label, name }) => (
         <button
           key={code}
@@ -111,14 +112,14 @@ export function CurrencySheet() {
           aria-pressed={selected === code}
           onClick={() => {
             choose(code);
-            setIsCurrencyOpen(false);
+            onPicked?.();
           }}
-          className={`${sheetLinkClass} gap-2 text-left`}
+          className={`${sheetLinkClass} w-full gap-2 text-left`}
         >
           <Tick show={selected === code} />
           {name} ({label})
         </button>
       ))}
-    </MobileSheet>
+    </div>
   );
 }
