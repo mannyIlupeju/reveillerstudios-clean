@@ -34,14 +34,6 @@ export default function AboutPage() {
     url: "https://www.reveillerstudios.com",
     logo: "https://www.reveillerstudios.com/og.png",
     foundingDate: "2023",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "376 Donald Street",
-      addressLocality: "Winnipeg",
-      addressRegion: "MB",
-      postalCode: "R3B 2J2",
-      addressCountry: "CA"
-    },
     sameAs: [
       "https://www.instagram.com/reveillerstudios",
       "https://www.tiktok.com/@reveillerstudios",

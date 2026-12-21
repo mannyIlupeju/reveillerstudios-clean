@@ -79,7 +79,6 @@ export default function TermsOfService() {
         <p>If you have any questions about these Terms, please contact us at:</p>
         <address>
           <strong>Reveiller Studios</strong><br />
-          376 Donald Street, Winnipeg, MB R3B 2J2, Canada<br />
           Email: <a href="mailto:contact@reveillerstudios.com">contact@reveillerstudios.com</a><br />
         </address>
         <p>
