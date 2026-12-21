@@ -5,7 +5,6 @@ import SideNav from '../SideNavDisplay/SideNav';
 import SideCart from '../SideCartDisplay/SideCart';
 import BranddetailContainer from '../BrandDetailContainer/BranddetailContainer';
 import ShopContainer, { preloadCategories } from '../ShopContainer/ShopContainer';
-import { CurrencySheet } from '../CountryPicker/CountryPicker';
 import { SheetBackdrop } from '../MobileSheet/MobileSheet';
 import { useGlobalContext } from '../../Context/GlobalContext';
 import { usePathname } from 'next/navigation';
@@ -98,7 +97,6 @@ export default function LayoutWithCartClient({ children }: Props) {
       <AnimatePresence>
         {showMenu && <BranddetailContainer key="menu" />}
         {showShop && <ShopContainer key="shop" />}
-        {showCurrency && <CurrencySheet key="currency" />}
       </AnimatePresence>
       {!isCartPage && <SideCart />}
     </>
