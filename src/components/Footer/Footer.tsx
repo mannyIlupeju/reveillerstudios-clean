@@ -47,7 +47,6 @@ export default function Footer() {
                         <ScrambleLink href='/about' className="footer-link">About</ScrambleLink>
                         <ScrambleLink href='/privacy' className="footer-link">Privacy policy</ScrambleLink>
                         <ScrambleLink href='/terms' className="footer-link">Terms and Conditions</ScrambleLink>
-                        <ScrambleLink href='/mobile-terms' className="footer-link">Mobile Terms of Service</ScrambleLink>
                     </div> 
 
                      <div className="flex flex-col xl:gap-5 w-fit gap-2">

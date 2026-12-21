@@ -1,7 +1,6 @@
 'use client'
 
 import React, {useState} from 'react'
-import SmsConsent from '@/components/SmsConsent/SmsConsent';
 import Link from 'next/link'
 import ConfirmationMessage from '../ResponseMessages/confirmationMessage';
 import { AnimatePresence } from 'motion/react';
@@ -10,8 +9,6 @@ export default function NewsletterFooter() {
   const [userData, setUserData] = useState({
     fullName: '',
     email: '',
-    phone: '',
-    smsConsent: false,
     requestUpdate: false,
     termsAgreed: false,
   });
@@ -23,10 +20,6 @@ export default function NewsletterFooter() {
     if (e) e.preventDefault();
     if (!userData.termsAgreed) {
       alert("Please agree to the Terms of Service & Privacy Policy");
-      return;
-    }
-    if (userData.smsConsent && !userData.phone.trim()) {
-      alert("Please enter a phone number to opt into SMS, or uncheck the SMS box");
       return;
     }
     setStatus("loading");
@@ -48,8 +41,6 @@ export default function NewsletterFooter() {
         setUserData({
           fullName: '',
           email: '',
-          phone: '',
-          smsConsent: false,
           requestUpdate: false,
           termsAgreed: false,
         });
@@ -106,15 +97,6 @@ export default function NewsletterFooter() {
             className='text-zinc-800 p-2 '
           />
         </div>
-        <input
-          type='tel'
-          name='phone'
-          value={userData.phone}
-          onChange={(e) => setUserData({...userData, phone: e.target.value})}
-          id='footerPhone'
-          placeholder='Phone number (optional)'
-          className='text-zinc-800 p-2'
-        />
       </div>
       <div className="flex justify-start gap-2">
         <input
@@ -146,12 +128,6 @@ export default function NewsletterFooter() {
           and Cookie Policy
         </label>
       </div>
-      <SmsConsent
-        id="footerSmsConsent"
-        checked={userData.smsConsent}
-        onChange={(checked) => setUserData({...userData, smsConsent: checked})}
-        className="text-xs"
-      />
 
       <div className="my-4">
       <button

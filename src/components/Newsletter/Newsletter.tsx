@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import SmsConsent from '@/components/SmsConsent/SmsConsent';
 import Link from 'next/link';
 import ConfirmationMessage from '../ResponseMessages/confirmationMessage';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -28,8 +27,6 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
   const [userData, setUserData] = useState({
     fullName: "",
     email: "",
-    phone: "",
-    smsConsent: false,
     requestUpdate: false,
     termsAgreed: false,
   });
@@ -93,10 +90,6 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
 
   async function submitRegistration(e?: React.FormEvent) {
     if (e) e.preventDefault();
-    if (userData.smsConsent && !userData.phone.trim()) {
-      setErrorMsg("Please enter a phone number to opt into SMS, or uncheck the SMS box.");
-      return;
-    }
     setStatus("loading");
     setErrorMsg(null);
     try {
@@ -231,17 +224,6 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                 placeholder="Email Address"
                 className="p-2 border text-base md:text-xs border-zinc-400 rounded-md  text-zinc-800"
               />
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                value={userData.phone}
-                onChange={(e) =>
-                  setUserData({ ...userData, phone: e.target.value })
-                }
-                placeholder="Phone Number (optional)"
-                className="p-2 border text-base md:text-xs border-zinc-400 rounded-md  text-zinc-800"
-              />
             </div>
             <div className="flex flex-col gap-2">
               <div className="flex justify-start gap-2">
@@ -286,12 +268,6 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
                   and Cookie Policy
                 </label>
               </div>
-              <SmsConsent
-                id="smsConsent"
-                checked={userData.smsConsent}
-                onChange={(checked) => setUserData({ ...userData, smsConsent: checked })}
-                className="text-[10px] text-zinc-900"
-              />
             </div>
             {errorMsg && (
               <p role="alert" className="text-sm font-semibold">{errorMsg}</p>
