@@ -82,19 +82,6 @@ export default function ProductGrid({ items, isProductGrid = true }: Props) {
             <div
               onMouseEnter={() => handleMouseEnter(id)}
               onMouseLeave={handleMouseLeave}
-              onTouchStart={() => handleMouseEnter(id)}
-              onTouchEnd={handleMouseLeave}
-              onClick={(e) => {
-                if (window.innerWidth <= 768) {
-                  // Prevent navigation on first tap, show hover instead
-                  if (!isHovered) {
-                    e.preventDefault();
-                    setHoveredId(id);
-                  } else {
-                    setHoveredId(null);
-                  }
-                }
-              }}
               className="relative w-full aspect-[2/3]"
             >
               {primaryImage && (
