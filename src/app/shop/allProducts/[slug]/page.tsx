@@ -5,6 +5,7 @@ import ProductDetails from '../../productDetails';
 import client from '../../../../lib/shopify/shopify-client/shopify-client';
 import { paramQuery, productQuery } from '@/lib/shopify/queries/queries';
 import { getProductRecommendations } from '../../prodRecommendations';
+import Waitlist from '@/components/Waitlist/Waitlist';
 import { isShopOpen } from '@/utils/shopStatus/shopStatus';
 import { fetchForVisitor } from '@/utils/detectCountry/detectCountry';
 
@@ -64,6 +65,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 // Define the Page Component
 export default async function Page({ params }: PageProps): Promise<JSX.Element> {
   const { slug } = await params;
+
+  // Links shared on social media land here, so these must close with the shop too
+  if (!isShopOpen) {
+    return <Waitlist />;
+  }
 
   try {
     // Fetch product data using the slug
