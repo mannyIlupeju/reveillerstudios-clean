@@ -5,6 +5,7 @@ import SideNav from '../SideNavDisplay/SideNav';
 import SideCart from '../SideCartDisplay/SideCart';
 import BranddetailContainer from '../BrandDetailContainer/BranddetailContainer';
 import ShopContainer, { preloadCategories } from '../ShopContainer/ShopContainer';
+import { CurrencySheet } from '../CountryPicker/CountryPicker';
 import { SheetBackdrop } from '../MobileSheet/MobileSheet';
 import { useGlobalContext } from '../../Context/GlobalContext';
 import { usePathname } from 'next/navigation';
@@ -15,7 +16,7 @@ type Props = {
 };
 
 export default function LayoutWithCartClient({ children }: Props) {
-  const { isCartOpen, setIsCartOpen, isMenuOpen, isShopHovered, setIsShopHovered, setOpenMenu } = useGlobalContext();
+  const { isCartOpen, setIsCartOpen, isMenuOpen, isShopHovered, setIsShopHovered, isCurrencyOpen, setIsCurrencyOpen, setOpenMenu } = useGlobalContext();
   const pathname = usePathname();
   const [isMobile, setIsMobile] = useState(false);
 
@@ -46,7 +47,8 @@ export default function LayoutWithCartClient({ children }: Props) {
   const showCart = isCartOpen && !isCartPage;
   const showMenu = isMobile && isMenuOpen && !showCart;
   const showShop = isMobile && isShopHovered && !showCart && !showMenu;
-  const sheetOpen = showCart || showMenu || showShop;
+  const showCurrency = isMobile && isCurrencyOpen && !showCart && !showMenu && !showShop;
+  const sheetOpen = showCart || showMenu || showShop || showCurrency;
 
   // Stop the page scrolling behind an open sheet
   useEffect(() => {
@@ -68,6 +70,7 @@ export default function LayoutWithCartClient({ children }: Props) {
     setIsCartOpen(false);
     setOpenMenu(false);
     setIsShopHovered(false);
+    setIsCurrencyOpen(false);
   };
 
   // Close whatever is open when moving to another page
@@ -75,7 +78,8 @@ export default function LayoutWithCartClient({ children }: Props) {
     setIsCartOpen(false);
     setOpenMenu(false);
     setIsShopHovered(false);
-  }, [pathname, setIsCartOpen, setOpenMenu, setIsShopHovered]);
+    setIsCurrencyOpen(false);
+  }, [pathname, setIsCartOpen, setOpenMenu, setIsShopHovered, setIsCurrencyOpen]);
 
   // Password route: minimal layout
   if (isPasswordRoute) {
@@ -94,6 +98,7 @@ export default function LayoutWithCartClient({ children }: Props) {
       <AnimatePresence>
         {showMenu && <BranddetailContainer key="menu" />}
         {showShop && <ShopContainer key="shop" />}
+        {showCurrency && <CurrencySheet key="currency" />}
       </AnimatePresence>
       {!isCartPage && <SideCart />}
     </>

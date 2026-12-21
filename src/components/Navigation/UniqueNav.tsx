@@ -10,7 +10,7 @@ import { useReducedMotion } from 'motion/react';
 import type { RootState } from '../../../store/store';
 import { CartItem } from '../../../store/cartSlice';
 import { useGlobalContext } from '../../Context/GlobalContext'
-import CountryPicker from '../CountryPicker/CountryPicker';
+import CurrencyMenu from '../CountryPicker/CountryPicker';
 
 type NavLinkType = {
   name: string;
@@ -176,7 +176,7 @@ const Navigation = () => {
       <div className="flex-row xl:flex hidden justify-end">
         <div className="flex gap-5 text-white">
           <NavLinks links={navLinks}/>
-          <CountryPicker className="text-sm text-white" />
+          <CurrencyMenu />
           <div className="flex items-center">
             <button onClick={() => {
               if(cartQty > 0 ) toggleCart()

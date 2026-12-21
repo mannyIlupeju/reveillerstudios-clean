@@ -2,7 +2,6 @@ import React, {useState, useEffect} from 'react'
 import Link from 'next/link'
 import Image from 'next/image';
 import { useGlobalContext } from '@/Context/GlobalContext'
-import CountryPicker from '../CountryPicker/CountryPicker';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../../store/store';
 
@@ -34,17 +33,18 @@ const SideNav = () => {
   const cartState = useSelector((state: RootState) => state.cart)
   const cartQty = Number(cartState.totalQuantity)
 
-  const {isMenuOpen, setOpenMenu, isCartOpen, setIsCartOpen, isShopHovered, setIsShopHovered, activeModal} = useGlobalContext()
+  const {isMenuOpen, setOpenMenu, isCartOpen, setIsCartOpen, isShopHovered, setIsShopHovered, isCurrencyOpen, setIsCurrencyOpen, activeModal} = useGlobalContext()
   
   useEffect(() => {
     setCartQuantity(cartQty)
   }, [cartQty]);
 
   // Opens one sheet and closes the others; tapping an open one closes it.
-  const toggleSheet = (sheet: 'menu' | 'shop' | 'cart' | null) => {
+  const toggleSheet = (sheet: 'menu' | 'shop' | 'currency' | 'cart' | null) => {
     setOpenMenu(sheet === 'menu' && !isMenuOpen);
     setIsShopHovered(sheet === 'shop' && !isShopHovered);
     setIsCartOpen(sheet === 'cart' && !isCartOpen);
+    setIsCurrencyOpen(sheet === 'currency' && !isCurrencyOpen);
   };
 
 
@@ -71,7 +71,14 @@ const SideNav = () => {
                     </button>
                     <Link href='/about' className={linkClass('/about')} onClick={() => toggleSheet(null)}>About</Link>
                    
-                    <CountryPicker className="text-xs text-gray-600 uppercase !px-0.5" />
+                    <button
+                    type="button"
+                    aria-expanded={isCurrencyOpen}
+                    className={isCurrencyOpen ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md transition-colors duration-200' : 'text-gray-600 font-normal p-1.5 min-[390px]:p-2 rounded-md uppercase'}
+                    onClick={() => toggleSheet('currency')}
+                    >
+                     Currency
+                    </button>
 
                     {/* <Link href='/journal' className={linkClass('/journal')}>Journal</Link> */}
 
