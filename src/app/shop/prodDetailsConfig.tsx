@@ -13,8 +13,8 @@ import { setLoading, setError } from '../../../store/cartSlice';
 import type { RootState } from '../../../store/store';
 import { CartItem } from '../../../store/cartSlice';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
-import { useCurrency } from '../../Context/context/CurrencyContext';
-import { formatMoney } from '../../utils/formatMoney';
+import { formatPrice } from '../../utils/formatMoney';
+import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 
 
 
@@ -71,7 +71,6 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
   const dispatch = useDispatch()
   const cartState = useSelector((state: RootState) => state.cart)
 
-  const { currency } = useCurrency();
   const prefersReducedMotion = useReducedMotion();
 
   const {quantityAvailable, setQuantityAvailable, sizeInfo, setSizeInfo, cartId, setCartId, setIsCartOpen}= useGlobalContext()
@@ -92,7 +91,18 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     return item.node
   })
 
+  // productQuery doesn't fetch availableForSale, so stock count is the only signal here.
+  const isSoldOut = (variant: SizeInfo) => variant.quantityAvailable === 0;
+  const allSoldOut = productVariants.every(isSoldOut);
+
+  const canAddToCart =
+    Boolean(isButtonSelected) &&
+    quantityAvailable !== null &&
+    quantityAvailable !== 0 &&
+    Boolean(sizeDetails.value);
+
   const productPrice = priceRange.minVariantPrice.amount
+  const productCurrency = priceRange.minVariantPrice.currencyCode
 
   const productImages = images.edges.map((item:any) => item.node.originalSrc)
   const productImage = productImages[0]
@@ -109,6 +119,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
       setSelectButton(id)
       setQuantityAvailable(sizeExist.quantityAvailable)
       setSizeInfo(sizeExist)
+      setIsItemAddedToCart('default')
     }
     
   }
@@ -148,6 +159,14 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     });
     setIsItemAddedToCart('default'); // or false, depending on your state
     setQuantity({});
+
+    // Nothing to choose between on a one-size product, so preselect it.
+    if (productVariants.length === 1 && !isSoldOut(productVariants[0])) {
+      const onlyVariant = productVariants[0];
+      setSelectButton(onlyVariant.id);
+      setQuantityAvailable(onlyVariant.quantityAvailable);
+      setSizeInfo(onlyVariant);
+    }
   }, [id, setQuantityAvailable, setSizeInfo]);
 
 
@@ -282,8 +301,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
              price: Number(productPrice),
              quantity: selectedQuantity,
              image: productImage,
-             currencyCode:
-               variants.edges[0]?.node.priceV2.currencyCode || "USD",
+             currencyCode: productCurrency,
              size: {
                name: sizeDetails?.name ?? '',
                value: sizeDetails?.value ?? '',
@@ -297,8 +315,7 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
                },
                priceV2: {
                  amount: Number(productPrice),
-                 currencyCode:
-                   variants.edges[0]?.node.priceV2.currencyCode || "USD",
+                 currencyCode: productCurrency,
                },
                product: {
                  title: title,
@@ -377,27 +394,38 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
     <aside className='xl:absolute xl:z-1 xl:top-12 xl:text-lg xl:mx-0 mx-2 xl:ml-4 text-sm flex justify-items-center flex-col w-fit gap-5 font-bold cursor-pointer'>
       <div className='prodDetailsOptionsBox p-3 xl:text-xl lg:text-lg text-sm flex gap-10 w-2xl rounded-lg border-black'>
         <p className='text-lg font-extra bold'>{title}</p>
-        <p className="flex items-center text-sm">{formatMoney(Number(productPrice), currency.code)}</p>
+        <p className="flex items-center text-sm">{formatPrice(priceRange)}</p>
       </div>
 
       <section className="flex flex-col">
       {/* Size options display buttons */}
-      <h2 className="text-sm">Please select a Size</h2>
+      <h2 className="prodDetailsOptionsBox w-fit px-3 py-1 mb-2 text-sm" aria-live="polite">
+        {allSoldOut
+          ? 'Sold out'
+          : canAddToCart
+            ? `Only ${quantityAvailable} item(s) remaining`
+            : 'Please select a Size'}
+      </h2>
       <div
         className='flex flex-row justify-around xl:gap-8 gap-2 w-fit'
         key={productVariants.id}
       >
         {variants.edges.map((item: any, index: any) => {
           const prices = item.node;
+          const soldOut = isSoldOut(prices);
+          const sizeLabel = prices.selectedOptions[1]?.value || prices.selectedOptions[0]?.value || 'N/A';
           return (
             <button
               key={index}
               id={prices.id}
+              disabled={soldOut}
+              aria-pressed={isButtonSelected === prices.id}
+              aria-label={soldOut ? `${sizeLabel}, sold out` : undefined}
               onClick={(e) => selectSize(e, prices.id)}
               className={`
-                ${isButtonSelected == prices.id && quantityAvailable !== 0 ? `glassBox-green` : `glassBox`} rounded-xl p-3 cursor-pointer transition-colors duration-200`}
+                ${isButtonSelected === prices.id ? `glassBox-green` : `glassBox`} rounded-xl p-3 transition-colors duration-200 ${soldOut ? 'cursor-not-allowed text-zinc-400 line-through' : 'cursor-pointer'}`}
             >
-              {prices.selectedOptions[1]?.value || prices.selectedOptions[0]?.value || 'N/A'}
+              {sizeLabel}
             </button>
           );
         })}
@@ -406,93 +434,41 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
 
 
 
-        {/* Remaining quantity available notifier */}
-        <AnimatePresence>
-          {isButtonSelected && quantityAvailable !== null && (
-            <motion.div
-              key="qty-remaining-notifier"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-              className='prodDetailsOptionsBox w-fit p-3'
-            >
-              <p>{`Only ${quantityAvailable} item(s) remaining`}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-
-
-      {/* Item is sold out notifier */}
-      <AnimatePresence>
-        {quantityAvailable == 0 && (
-          <motion.div
-            key="sold-out-notifier"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-            className='prodDetailsOptionsBox w-fit p-3'
+        {/* Quantity stepper. Always rendered so Add to Cart doesn't move when a size is picked. */}
+        <div className={`flex gap-5 w-fit mx-auto px-1 mt-2 ${canAddToCart ? '' : 'opacity-40'}`}>
+          <button
+            type="button"
+            aria-label="Decrease quantity"
+            disabled={!canAddToCart}
+            onClick={() => isButtonSelected && decreaseAmt(isButtonSelected)}
+            className="flex self-center enabled:hover:bg-orange-400 p-3 rounded-lg"
           >
-            <p>Item is sold out</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-
-        {/* Increase and Decrease quantity */}
-        <AnimatePresence>
-          {isButtonSelected && (
-            <motion.div
-              key="qty-stepper"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-              className='flex gap-5 w-fit mx-auto px-1 mt-2 '
-            >
-              <div className="flex self-center hover:bg-orange-400 p-3 rounded-lg">
-                <FaMinus 
-                  
-                  onClick={() => decreaseAmt(isButtonSelected)} 
-                  />
-              </div>
-              <span className='font-bold text-lg bg-gray-200 p-4'>
-                {quantity[isButtonSelected] || 1}
-              </span>
-              <div className="flex self-center hover:bg-orange-400 p-3 rounded-lg">
-              <FaPlus 
-                onClick={() => increaseAmt(isButtonSelected, quantityAvailable)} 
-                />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-
+            <FaMinus />
+          </button>
+          <span className='font-bold text-lg bg-gray-200 p-4'>
+            {isButtonSelected ? quantity[isButtonSelected] || 1 : 1}
+          </span>
+          <button
+            type="button"
+            aria-label="Increase quantity"
+            disabled={!canAddToCart}
+            onClick={() => isButtonSelected && increaseAmt(isButtonSelected, quantityAvailable)}
+            className="flex self-center enabled:hover:bg-orange-400 p-3 rounded-lg"
+          >
+            <FaPlus />
+          </button>
+        </div>
 
         {/* Add to Cart button */}
         <button
-          disabled={
-            quantityAvailable === null ||
-            quantityAvailable === 0 ||
-            isItemAddedToCart === 'loading' ||
-            !isButtonSelected ||
-            !sizeDetails.value // Disable if no real size selected
-          }
+          disabled={!canAddToCart || isItemAddedToCart === 'loading'}
           className={
-            (quantityAvailable === null || quantityAvailable === 0 || isItemAddedToCart === 'loading' || !isButtonSelected || !sizeDetails.value
+            (!canAddToCart || isItemAddedToCart === 'loading'
               ? 'prodDetailsOptionsBox'
               : 'addToCartBox text-zinc-800 font-semibold text-xl cursor-pointer') + ' p-4 rounded-lg text-lg font-semibold'
           }
           onClick={() => {
-            if (
-              quantityAvailable !== 0 &&
-              isItemAddedToCart !== 'loading' &&
-              isButtonSelected &&
-              sizeDetails.value // Only allow if real size selected
-            ) {
+            if (canAddToCart && isItemAddedToCart !== 'loading') {
               // Only pass the selected variant's quantity
               AddToCart({
                 title,
@@ -514,12 +490,19 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
               transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
               className="inline-block"
             >
-              {isItemAddedToCart === 'default' && 'Add to Cart'}
+              {isItemAddedToCart === 'default' &&
+                (allSoldOut ? 'Sold out' : canAddToCart ? 'Add to Cart' : 'Select a size')}
               {isItemAddedToCart === 'loading' && 'One moment, adding item to cart'}
               {isItemAddedToCart === 'added' && 'Item added to Cart'}
             </motion.span>
           </AnimatePresence>
         </button>
+
+        {isDenim({ collections }) && (
+          <p className="prodDetailsOptionsBox w-fit px-3 py-2 text-sm font-normal">
+            {MADE_TO_ORDER_NOTE}
+          </p>
+        )}
 
         {/* Loader and error UI */}
         {isCartLoading && (

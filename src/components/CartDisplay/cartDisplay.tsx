@@ -11,8 +11,8 @@ import { removeCartItem, updateCartQty, refreshCart, handleCheckout } from "../.
 import {useEffect, useState} from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { RootState } from "../../../store/store";
-import { useCurrency } from '../../Context/context/CurrencyContext';
-import { formatMoney } from '../../utils/formatMoney';   
+import { formatMoney } from '../../utils/formatMoney';
+import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';   
 import Navigation from "../Navigation/Navigation";
 
 type LineEdge = {
@@ -36,7 +36,8 @@ type LineEdge = {
             product: {
                 handle:string,
                 vendor: string,
-                title:string,  
+                title:string,
+                collections?: { edges: { node: { title: string } }[] },
             },
         },
         quantity: number
@@ -65,12 +66,12 @@ export default function CartDisplay({cart}:CartProps){
 
     const cartItems = useSelector((state: RootState) => state.cart.cart);
 
-    const { currency } = useCurrency();
     const prefersReducedMotion = useReducedMotion();
 
     const cartTotal = cartItems.reduce((total, item) => {
         return total + item.price * item.quantity;      
     },0).toFixed(2)
+    const cartCurrency = cartItems[0]?.currencyCode;
     
     
 
@@ -108,7 +109,8 @@ export default function CartDisplay({cart}:CartProps){
                     product: {
                         title: edge.node.merchandise.product.title,
                         handle: edge.node.merchandise.product.handle,
-                        vendor: edge.node.merchandise.product.vendor
+                        vendor: edge.node.merchandise.product.vendor,
+                        collections: edge.node.merchandise.product.collections
                     }
                 },
                 attributes: edge.node.attributes
@@ -171,9 +173,12 @@ export default function CartDisplay({cart}:CartProps){
                     <div>
                         <h2 className="text-base md:text-lg font-semibold mb-2">{item.title}</h2>
                         <p className="text-sm md:text-base text-gray-700"> 
-                        Price: {formatMoney(Number(item.price * item.quantity), currency.code)}
+                        Price: {formatMoney(Number(item.price * item.quantity), item.currencyCode)}
                         </p>
                         <p className="text-sm md:text-base text-gray-700">Size: {item.size.value}</p>
+                        {isDenim(item.merchandise?.product) && (
+                            <p className="text-sm text-gray-700 mt-1">{MADE_TO_ORDER_NOTE}</p>
+                        )}
                     </div>
 
                     {/* Quantity Controls */}
@@ -220,7 +225,7 @@ export default function CartDisplay({cart}:CartProps){
             {/* Total and Checkout */}
             <div className="flex flex-col gap-4 mt-4 sticky bottom-0 bg-white pt-4 border-t border-gray-200">
                 <p className="text-lg md:text-xl lg:text-2xl font-bold text-center">
-                Total: {formatMoney(Number(cartTotal), currency.code)}
+                Total: {formatMoney(Number(cartTotal), cartCurrency)}
                 </p>
 
                 <button 

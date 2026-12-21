@@ -29,11 +29,16 @@ export default function Accordion({
 
   return (
     <div className="prodDetailsOptionsBox p-3 rounded-lg text-sm w-full max-w-md">
-        <div className="flex justify-between">
+        <button
+          type="button"
+          onClick={toggleAccordion}
+          aria-expanded={isActive}
+          className="flex w-full items-center justify-between text-left cursor-pointer"
+        >
             <h3>{data.title}</h3>
-            <motion.div
-              className="flex items-center cursor-pointer"
-              onClick={toggleAccordion}
+            <motion.span
+              aria-hidden="true"
+              className="flex items-center"
               animate={{ rotate: isActive ? 180 : 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
@@ -60,8 +65,8 @@ export default function Accordion({
                   </motion.span>
                 )}
               </AnimatePresence>
-            </motion.div>
-        </div>
+            </motion.span>
+        </button>
         <AnimatePresence initial={false}>
           {isActive && (
             <motion.div

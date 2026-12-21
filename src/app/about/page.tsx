@@ -36,10 +36,10 @@ export default function AboutPage() {
     foundingDate: "2023",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "376 Donald Street",
-      addressLocality: "Winnipeg",
-      addressRegion: "MB",
-      postalCode: "R3B 2J2",
+      streetAddress: "70 Princess Street",
+      addressLocality: "Toronto",
+      addressRegion: "ON",
+      postalCode: "M5A 0X6",
       addressCountry: "CA"
     },
     sameAs: [

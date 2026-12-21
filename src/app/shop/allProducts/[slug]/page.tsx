@@ -6,7 +6,7 @@ import client from '../../../../lib/shopify/shopify-client/shopify-client';
 import { paramQuery, productQuery } from '@/lib/shopify/queries/queries';
 import { getProductRecommendations } from '../../prodRecommendations';
 import { isShopOpen } from '@/utils/shopStatus/shopStatus';
-import { detectCountry } from '@/utils/detectCountry/detectCountry';
+import { fetchForVisitor } from '@/utils/detectCountry/detectCountry';
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -67,17 +67,19 @@ export default async function Page({ params }: PageProps): Promise<JSX.Element> 
 
   try {
     // Fetch product data using the slug
-    const country = await detectCountry();
-   
-
-    const response = await client.request(productQuery, { variables: { handle: slug, country } });
-    const product = response?.data?.productByHandle;
+    const [product] = await fetchForVisitor(async (country) => {
+      const response = await client.request(productQuery, { variables: { handle: slug, country } });
+      const found = response?.data?.productByHandle;
+      return found ? [found] : [];
+    });
 
     if (!product) {
       return <h1>Product not found</h1>;
     }
 
-    const recommendations = await getProductRecommendations(product.id, country);
+    const recommendations = await fetchForVisitor(
+      async (country) => (await getProductRecommendations(product.id, country)) ?? []
+    );
 
     return (
       <ProductDetails products={product} recommendations={recommendations} />

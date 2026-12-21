@@ -16,7 +16,7 @@ export default function MobileTermsOfService() {
           <h1 className="text-4xl font-bold text-gray-900 mb-2">Mobile Terms of Service</h1>
           <p className="text-sm text-gray-600 mb-8">
             Reveiller Studios<br />
-            Last updated: October 25, 2026
+            Last updated: December 16, 2026
           </p>
 
           <div className="text-gray-700 space-y-4">
@@ -78,7 +78,7 @@ export default function MobileTermsOfService() {
             </p>
 
             <p>
-              Reveiller Studios, 376 Donald Street, Winnipeg, MB R3B 2J2, Canada.
+              Reveiller Studios, 70 Princess Street, Toronto, ON M5A 0X6, Canada.
             </p>
 
             <p>
