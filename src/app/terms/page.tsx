@@ -81,10 +81,6 @@ export default function TermsOfService() {
           <strong>Reveiller Studios</strong><br />
           Email: <a href="mailto:contact@reveillerstudios.com">contact@reveillerstudios.com</a><br />
         </address>
-        <p>
-          If you have questions about our SMS/text messaging program specifically,
-          please see our <a href="/mobile-terms">Mobile Terms of Service</a>.
-        </p>
       </section>
     </main>
   );
