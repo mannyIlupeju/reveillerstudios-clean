@@ -305,50 +305,8 @@ const ThreeSketch = () => {
 
   return (
     <div className="relative w-full">
-      {/* Split-screen video background: shop-releases video on top/left,
-          gallery video on bottom/right. Stacks vertically on small screens
-          so neither half gets too thin. */}
-      <div
-        className="absolute inset-0 z-0 overflow-hidden flex flex-col md:flex-row pointer-events-none"
-        aria-hidden="true"
-      >
-        <div className="relative w-full h-1/2 md:h-full md:w-1/2 overflow-hidden">
-          <video
-            preload="none"
-            autoPlay
-            loop
-            muted
-            playsInline
-            disablePictureInPicture
-            controls={false}
-            className="absolute inset-0 w-full h-full object-cover select-none"
-            tabIndex={-1}
-            onContextMenu={e => e.preventDefault()}
-          >
-            <source
-              src="https://res.cloudinary.com/doynaagx7/video/upload/v1764343516/Timeline_1cool_zrhjrd.mov"
-            />
-          </video>
-        </div>
-        <div className="relative w-full h-1/2 md:h-full md:w-1/2 overflow-hidden">
-          <video
-            preload="none"
-            autoPlay
-            loop
-            muted
-            playsInline
-            disablePictureInPicture
-            controls={false}
-            className="absolute inset-0 w-full h-full object-cover select-none"
-            tabIndex={-1}
-            onContextMenu={e => e.preventDefault()}
-          >
-            <source
-              src="https://res.cloudinary.com/doynaagx7/video/upload/v1753965091/rvryulcal_tbtijd_fr1sdk.mp4"
-            />
-          </video>
-        </div>
-      </div>
+      {/* Plain black background behind the labels and the 3D logo. */}
+      <div className="absolute inset-0 z-0 bg-black pointer-events-none" aria-hidden="true" />
 
       {/* Labels: same left/right (top/bottom on mobile) split as the video
           behind them, so each label sits perfectly centered on its own
