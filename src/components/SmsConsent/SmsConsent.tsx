@@ -6,7 +6,7 @@ import Link from 'next/link';
  * signup surface presents the same consent language.
  */
 export const SMS_CONSENT_TEXT =
-  'By providing your phone number, you consent to receive recurring marketing text messages (such as promotions and cart reminders) from Reveiller Studios, including texts sent by autodialer. Consent is not a condition of purchase. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out at any time.';
+  'By providing your phone number, you consent to receive recurring marketing text messages (such as promotions and cart reminders) from Reveiller Studios, including texts sent by autodialer. Consent is not a condition of purchase. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out at any time. Reply HELP for help.';
 
 type SmsConsentProps = {
   id: string;
