@@ -9,6 +9,8 @@ import NavLogo from '../Navigation/NavLogo/NavLogo';
 import * as motion from "motion/react-client"
 import { usePathname } from 'next/navigation';   
 import SideCart from '../../components/SideCartDisplay/SideCart'
+import { useCountry } from '@/Context/context/CountryContext'
+import { STORE_COUNTRIES } from '@/utils/storeCountries'
 
 
 
@@ -18,10 +20,13 @@ const SideNav = () => {
  
 
   const pathname = usePathname();
+  const country = useCountry();
+  // Short code (USD, CAD, GBP) keeps the phone bar from overflowing
+  const currencyCode = (STORE_COUNTRIES.find(c => c.code === country)?.label ?? 'USD').split(' ')[0];
 
   // Hover colours only where there's a real pointer: on touch they stick after a tap
   const linkClass = (path: string) =>
-    `rounded-md transition-colors duration-200 ${
+    `rounded-md whitespace-nowrap uppercase transition-colors duration-200 ${
       pathname === path
         ? 'bg-orange-400 text-white font-normal p-1.5 min-[390px]:p-2'
         : 'text-gray-600 [@media(hover:hover)]:hover:bg-orange-200 font-normal p-1.5 min-[390px]:p-2'
@@ -64,7 +69,7 @@ const SideNav = () => {
                     <button
                     type="button"
                     aria-expanded={isShopHovered}
-                    className={isShopHovered ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md transition-colors duration-200' : linkClass('/shop')}
+                    className={isShopHovered ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md whitespace-nowrap uppercase transition-colors duration-200' : linkClass('/shop')}
                     onClick={() => toggleSheet('shop')}
                     >
                      Shop
@@ -74,16 +79,17 @@ const SideNav = () => {
                     <button
                     type="button"
                     aria-expanded={isCurrencyOpen}
-                    className={isCurrencyOpen ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md transition-colors duration-200' : 'text-gray-600 font-normal p-1.5 min-[390px]:p-2 rounded-md uppercase'}
+                    aria-label={`Currency: ${currencyCode}`}
+                    className={isCurrencyOpen ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md whitespace-nowrap uppercase transition-colors duration-200' : 'text-gray-600 font-normal p-1.5 min-[390px]:p-2 rounded-md whitespace-nowrap uppercase'}
                     onClick={() => toggleSheet('currency')}
                     >
-                     Currency
+                     {currencyCode}
                     </button>
 
                     {/* <Link href='/journal' className={linkClass('/journal')}>Journal</Link> */}
 
                     <div className="flex items-center" >
-                        <div className={`flex gap-1 ${isCartOpen ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2' : 'text-gray-600 orange-hover font-normal p-1.5 min-[390px]:p-2'} rounded-md transition-colors duration-200`} onClick={() => toggleSheet('cart')}>
+                        <div className={`flex gap-1 whitespace-nowrap cursor-pointer ${isCartOpen ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2' : 'text-gray-600 orange-hover font-normal p-1.5 min-[390px]:p-2'} rounded-md transition-colors duration-200`} onClick={() => toggleSheet('cart')}>
                             <h1>Cart</h1> 
                             <span>({cartQuantity})</span>
                         </div>
