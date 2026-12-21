@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
+    // jsdom (used by isomorphic-dompurify to clean product descriptions on the
+    // server) reads its own files at runtime, so it must not be bundled
+    serverExternalPackages: ["isomorphic-dompurify", "jsdom"],
     images: {
         remotePatterns: [
             {
