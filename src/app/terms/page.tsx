@@ -64,7 +64,7 @@ export default function TermsOfService() {
       </section>
       <section>
         <h2>10. Governing Law</h2>
-        <p>These Terms shall be governed and construed in accordance with the laws of <strong>Ontario, Canada</strong>, without regard to its conflict of law provisions. You agree to submit to the personal and exclusive jurisdiction of the courts located in <strong>Ontario, Canada</strong>.</p>
+        <p>These Terms shall be governed and construed in accordance with the laws of <strong>Canada</strong>, without regard to its conflict of law provisions. You agree to submit to the personal and exclusive jurisdiction of the courts of <strong>Canada</strong>.</p>
       </section>
       <section>
         <h2>11. Severability</h2>
