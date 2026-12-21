@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     url: "https://www.reveillerstudios.com/about",
     title: "About Reveiller Studios",
     description:
-      "Toronto streetwear label crafting limited runs with quality fabrics.",
+      "Fashion label crafting limited runs with quality fabrics.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Reveiller Studios" }],
     siteName: "Reveiller Studios",
   },
   twitter: {
     card: "summary_large_image",
     title: "About Reveiller Studios",
-    description: "Toronto streetwear label crafting limited runs.",
+    description: "Fashion label crafting limited runs.",
     images: ["/og.png"],
   },
 };
