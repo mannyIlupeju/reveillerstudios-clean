@@ -20,7 +20,8 @@ export default function LayoutWithCartClient({ children }: Props) {
   const [isMobile, setIsMobile] = useState(false);
 
   const isCartPage = pathname === '/cart';
-  const isPasswordRoute = pathname === '/password';
+  // Standalone pages: no bottom nav, menus or bag
+  const isPasswordRoute = pathname === '/password' || pathname === '/join';
 
   // Below 1280px the bottom nav is showing (it is xl:hidden), so its menus must work there
   useEffect(() => {

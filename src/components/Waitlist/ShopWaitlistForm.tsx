@@ -9,6 +9,7 @@ interface ShopWaitlistFormProps {
   heading?: string
   message?: string
   backgroundImage?: string
+  buttonLabel?: string
 }
 
 // Shop-specific variant of NewsletterFooter/Newsletterfooter.tsx: same fields
@@ -21,6 +22,7 @@ export default function ShopWaitlistForm({
   heading = 'Shop Closed',
   message = 'Join our waitlist to hear about the next drop.',
   backgroundImage = '/images/password-bg-poster.jpg',
+  buttonLabel = 'JOIN WAITLIST',
 }: ShopWaitlistFormProps) {
   const [userData, setUserData] = useState({
     fullName: '',
@@ -163,7 +165,7 @@ export default function ShopWaitlistForm({
             onClick={submitRegistration}
             disabled={status === 'loading'}
           >
-            {status === 'loading' ? 'Submitting…' : 'JOIN WAITLIST'}
+            {status === 'loading' ? 'Submitting…' : buttonLabel}
           </button>
         </div>
 
