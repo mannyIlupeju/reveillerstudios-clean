@@ -9,6 +9,7 @@ import NavLogo from '../Navigation/NavLogo/NavLogo';
 import * as motion from "motion/react-client"
 import { usePathname } from 'next/navigation';   
 import SideCart from '../../components/SideCartDisplay/SideCart'
+import { useShopOpen } from '@/Context/context/ShopStatusContext'
 
 
 
@@ -18,6 +19,7 @@ const SideNav = () => {
  
 
   const pathname = usePathname();
+  const shopOpen = useShopOpen();
 
   // Hover colours only where there's a real pointer: on touch they stick after a tap
   const linkClass = (path: string) =>
@@ -61,14 +63,19 @@ const SideNav = () => {
                       <Image src="/images/rvrspinninglogo-unscreen2.gif" alt="rvr spinning logo" width={30} height={30} unoptimized/>
                     </button>
                     <Link href='/' className={linkClass('/')} onClick={() => toggleSheet(null)}>Home</Link>
+                    {shopOpen ? (
                     <button
-                    type="button"
-                    aria-expanded={isShopHovered}
-                    className={isShopHovered ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md whitespace-nowrap uppercase transition-colors duration-200' : linkClass('/shop')}
-                    onClick={() => toggleSheet('shop')}
-                    >
-                     Shop
-                    </button>
+                      type="button"
+                      aria-expanded={isShopHovered}
+                      className={isShopHovered ? 'bg-zinc-400 text-white font-normal p-1.5 min-[390px]:p-2 rounded-md whitespace-nowrap uppercase transition-colors duration-200' : linkClass('/shop')}
+                      onClick={() => toggleSheet('shop')}
+                      >
+                       Shop
+                      </button>
+                    ) : (
+                      // Shop closed: go straight to the "Shop Closed" page instead of opening the collections menu
+                      <Link href='/shop' className={linkClass('/shop')} onClick={() => toggleSheet(null)}>Shop</Link>
+                    )}
                     <Link href='/about' className={linkClass('/about')} onClick={() => toggleSheet(null)}>About</Link>
 
                     {/* <Link href='/journal' className={linkClass('/journal')}>Journal</Link> */}
