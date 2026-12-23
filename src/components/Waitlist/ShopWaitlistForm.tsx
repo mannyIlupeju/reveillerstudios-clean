@@ -78,8 +78,9 @@ export default function ShopWaitlistForm({
 
   // Visible red border by default, turning white on focus -- reads clearly
   // against the dark overlay over the background image.
+  // w-full + min-w-0 lets the two fields share the row on desktop instead of overflowing it.
   const inputClasses =
-    'bg-black/40 text-white placeholder-white/60 border-2 border-[#f60505] focus:border-white outline-none rounded-md p-2 transition-colors';
+    'w-full min-w-0 lg:flex-1 bg-black/40 text-white placeholder-white/60 border-2 border-[#f60505] focus:border-white outline-none rounded-md p-2 transition-colors';
 
   return (
     <div className="relative w-full overflow-hidden rounded-xl">
