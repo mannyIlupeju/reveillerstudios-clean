@@ -12,8 +12,8 @@
 //
 // Server only: these variables aren't available in client components.
 const SHOP_WINDOW = {
-  opensAt: '2026-12-23T00:00:00-06:00',
-  closesAt: '2027-01-04T00:00:00-06:00', // the end of Sunday, January 3 in Winnipeg
+  opensAt: '2027-01-03T12:00:00-06:00', // 1 PM in Toronto
+  closesAt: '2027-01-13T00:00:00-06:00', // the end of Tuesday, January 12 in Winnipeg
   products: 'carkrash-beanie,together-a-girl-is-a-bazooka-beanie,belief-system-beanie',
 };
 
