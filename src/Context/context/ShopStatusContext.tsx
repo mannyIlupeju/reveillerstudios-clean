@@ -1,11 +1,12 @@
 'use client';
 import { createContext, useContext, type ReactNode } from 'react';
 
-// Whether the shop is open (SHOP_OPEN), read on the server and handed to client components.
+// Whether there are collections to browse: the shop is open and not limited to a
+// few products. Read on the server and handed to client components.
 const ShopStatusContext = createContext<boolean>(true);
 
-export function ShopStatusProvider({ open, children }: { open: boolean; children: ReactNode }) {
-  return <ShopStatusContext.Provider value={open}>{children}</ShopStatusContext.Provider>;
+export function ShopStatusProvider({ hasCollections, children }: { hasCollections: boolean; children: ReactNode }) {
+  return <ShopStatusContext.Provider value={hasCollections}>{children}</ShopStatusContext.Provider>;
 }
 
-export const useShopOpen = () => useContext(ShopStatusContext);
+export const useHasCollections = () => useContext(ShopStatusContext);

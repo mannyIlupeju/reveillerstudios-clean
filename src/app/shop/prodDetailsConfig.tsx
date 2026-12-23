@@ -14,6 +14,7 @@ import type { RootState } from '../../../store/store';
 import { CartItem } from '../../../store/cartSlice';
 import { refreshCart } from '../../utils/cartFunctions/cartFunctions';
 import { formatPrice } from '../../utils/formatMoney';
+import { trackAddToBag } from '../../utils/track';
 import { isDenim, MADE_TO_ORDER_NOTE } from '../../utils/isDenim';
 
 
@@ -256,6 +257,13 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
         );
         if (found) {
           setIsItemAddedToCart('added');
+          trackAddToBag({
+            title,
+            size: sizeDetails.value,
+            quantity: selectedQuantity,
+            price: Number(productPrice),
+            currencyCode: productCurrency,
+          });
           setIsCartOpen(true);
           setCartError(null);
           console.log("Product added to cart successfully (cart created)");
@@ -371,6 +379,13 @@ export default function ProdDetailsConfiguration({id, title, priceRange, variant
             await refreshCart(shopifyCartId, dispatch);
             
             setIsItemAddedToCart('added')
+            trackAddToBag({
+              title,
+              size: sizeDetails.value,
+              quantity: selectedQuantity,
+              price: Number(productPrice),
+              currencyCode: productCurrency,
+            });
             setIsCartOpen(true)
             console.log("Product added to cart successfully");
           } catch(error) {

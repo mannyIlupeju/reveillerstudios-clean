@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import ConfirmationMessage from '../ResponseMessages/confirmationMessage';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { trackSignup } from '@/utils/track';
 import { useGlobalContext } from '../../Context/GlobalContext';
 import useIsMobile from '../../../hooks/useIsMobile';
 
@@ -105,6 +106,7 @@ export default function Newsletter({ forceShowOnMount = false, onClose }: Newsle
         setStatus("error");
       } else {
         setStatus("success");
+        trackSignup('popup');
         setShowConfirmation(true);
         setShowModal(false);
       }

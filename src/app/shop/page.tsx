@@ -8,7 +8,7 @@ import { fetchCategories } from '../../utils/fetchCategories/fetchCategories';
 import ProductGrid from './ProductGrid';
 import ProductCategories from './productCategories';
 import Waitlist from '@/components/Waitlist/Waitlist';
-import { isShopOpen } from '@/utils/shopStatus/shopStatus';
+import { isInShop, isShopLimited, isShopOpen } from '@/utils/shopStatus/shopStatus';
 import { fetchForVisitor } from '@/utils/detectCountry/detectCountry';
 
 // 1️⃣ Force per-request SSR
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 
 const Page = async () => {
-  if (!isShopOpen) {
+  if (!isShopOpen()) {
     return <Waitlist />
   }
 
@@ -42,10 +42,13 @@ const Page = async () => {
   // 2️⃣ Fetch products priced for the visitor's country
   const products = (
     await fetchForVisitor(async (country) =>
-      (await fetchProducts(country)).map((edge: any) => edge.node)
+      (await fetchProducts(country))
+        .map((edge: any) => edge.node)
+        .filter((product: any) => isInShop(product.handle))
     )
   ).map((node: any) => ({ node }));
-  const collections = await fetchCategories();
+  const showCollections = !isShopLimited();
+  const collections = showCollections ? await fetchCategories() : [];
 
 
     const itemListJsonLd = {
@@ -78,9 +81,11 @@ const Page = async () => {
       />
       <main className="flex xl:flex-row flex-col gap-8 px-4">
         <h1 className="sr-only">Shop</h1>
-        <aside className="block xl:w-48">
-          <ProductCategories collections={collections} />
-        </aside>
+        {showCollections && (
+          <aside className="block xl:w-48">
+            <ProductCategories collections={collections} />
+          </aside>
+        )}
 
         <section className="flex justify-center flex-1 p-8">
           <ProductGrid items={products} isProductGrid={false} />

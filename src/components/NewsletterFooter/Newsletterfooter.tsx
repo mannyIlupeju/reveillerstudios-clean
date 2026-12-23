@@ -4,6 +4,7 @@ import React, {useState} from 'react'
 import Link from 'next/link'
 import ConfirmationMessage from '../ResponseMessages/confirmationMessage';
 import { AnimatePresence } from 'motion/react';
+import { trackSignup } from '@/utils/track';
 
 export default function NewsletterFooter() {
   const [userData, setUserData] = useState({
@@ -37,6 +38,7 @@ export default function NewsletterFooter() {
         setShowConfirmation(true);
       } else {
         setStatus("success");
+        trackSignup('footer');
         setShowConfirmation(true);
         setUserData({
           fullName: '',

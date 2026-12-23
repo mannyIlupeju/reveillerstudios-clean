@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { CountryProvider } from '@/Context/context/CountryContext';
 import { ShopStatusProvider } from '@/Context/context/ShopStatusContext';
-import { isShopOpen } from '@/utils/shopStatus/shopStatus';
+import { isShopLimited, isShopOpen } from '@/utils/shopStatus/shopStatus';
 import { detectCountry } from '@/utils/detectCountry/detectCountry';
 import AppProviders from './Providers/AppProviders';
 import PostHogProvider from './Providers/PostHogProvider';
@@ -82,7 +82,7 @@ export default async function RootLayout({
           <ScrollManager/>
           <CookieConsentModal />
           <CountryProvider country={country}>
-            <ShopStatusProvider open={isShopOpen}>
+            <ShopStatusProvider hasCollections={isShopOpen() && !isShopLimited()}>
               <LayoutWithCart>
                 {children}
               </LayoutWithCart>

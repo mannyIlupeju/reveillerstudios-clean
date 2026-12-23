@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 // the rest of the shop shows. Once the shop reopens there's still no
 // "browse all collections" page built, so send visitors to /shop instead.
 export default function Page() {
-  if (isShopOpen) {
+  if (isShopOpen()) {
     redirect('/shop');
   }
 

@@ -207,7 +207,7 @@ export default function SideCart() {
             <button
               type="button"
               className="mx-auto mb-5 shrink-0 checkout-button after:hidden"
-              onClick={() => handleCheckout(cartId)}
+              onClick={() => handleCheckout(cartId, cartItems)}
             >
               Checkout
             </button>

@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import ConfirmationMessage from '@/components/ResponseMessages/confirmationMessage'
 import { AnimatePresence } from 'motion/react'
+import { trackSignup } from '@/utils/track';
 
 interface ShopWaitlistFormProps {
   heading?: string
@@ -55,6 +56,7 @@ export default function ShopWaitlistForm({
         setShowConfirmation(true);
       } else {
         setStatus("success");
+        trackSignup('waitlist');
         setShowConfirmation(true);
         setUserData({
           fullName: '',
