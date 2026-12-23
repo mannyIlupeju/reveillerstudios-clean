@@ -1,4 +1,5 @@
 import React from 'react'
+import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import humanizeString from 'humanize-string'
 import client from '@/lib/shopify/shopify-client/shopify-client'
@@ -7,7 +8,7 @@ import ProductGrid from '@/app/shop/ProductGrid'
 import ProductCategories from '@/app/shop/productCategories'
 import { collectionQuery, collectionParamQuery } from '@/lib/shopify/queries/queries';
 import Waitlist from '@/components/Waitlist/Waitlist';
-import { isShopOpen } from '@/utils/shopStatus/shopStatus';
+import { isShopLimited, isShopOpen } from '@/utils/shopStatus/shopStatus';
 import { fetchForVisitor } from '@/utils/detectCountry/detectCountry';
 
 // The root layout reads headers() for country detection, which makes
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const fallbackTitle = humanizeString(slug);
   const canonical = `https://www.reveillerstudios.com/shop/collections/${slug}`;
 
-  if (!isShopOpen) {
+  if (!isShopOpen()) {
     return {
       title: fallbackTitle,
       description: `Shop the ${fallbackTitle} collection from Reveiller Studios.`,
@@ -61,8 +62,13 @@ export default async function Page({params}: PageProps){
 
    // Skip the Shopify call entirely while the store is paused, same as
    // /shop -- it would just fail into the catch block below anyway.
-   if (!isShopOpen) {
+   if (!isShopOpen()) {
      return <Waitlist />
+   }
+
+   // A limited drop has one page of products, so there are no collections to browse
+   if (isShopLimited()) {
+     redirect('/shop')
    }
 
    try {

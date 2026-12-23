@@ -230,7 +230,7 @@ export default function CartDisplay({cart}:CartProps){
 
                 <button 
                 className="bg-zinc-800 hover:bg-zinc-900 w-full max-w-md text-white p-3 md:p-4 mb-24 font-bold text-base md:text-lg mx-auto rounded-lg transition-colors checkout-button"
-                onClick={() => handleCheckout(cartId)}
+                onClick={() => handleCheckout(cartId, cartItems)}
                 >
                 Continue to Checkout
                 </button>

@@ -1,12 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import humanizeString from 'humanize-string';
 import ProductDetails from '../../productDetails';
 import client from '../../../../lib/shopify/shopify-client/shopify-client';
 import { paramQuery, productQuery } from '@/lib/shopify/queries/queries';
 import { getProductRecommendations } from '../../prodRecommendations';
 import Waitlist from '@/components/Waitlist/Waitlist';
-import { isShopOpen } from '@/utils/shopStatus/shopStatus';
+import { isInShop, isShopOpen } from '@/utils/shopStatus/shopStatus';
 import { fetchForVisitor } from '@/utils/detectCountry/detectCountry';
 
 type PageProps = {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonical = `https://www.reveillerstudios.com/shop/allProducts/${slug}`;
   const fallbackDescription = `Shop ${fallbackTitle} from Reveiller Studios.`;
 
-  if (!isShopOpen) {
+  if (!isShopOpen()) {
     return {
       title: fallbackTitle,
       description: fallbackDescription,
@@ -67,8 +68,13 @@ export default async function Page({ params }: PageProps): Promise<JSX.Element> 
   const { slug } = await params;
 
   // Links shared on social media land here, so these must close with the shop too
-  if (!isShopOpen) {
+  if (!isShopOpen()) {
     return <Waitlist />;
+  }
+
+  // Old links to products that aren't in the current drop
+  if (!isInShop(slug)) {
+    redirect('/shop');
   }
 
   try {

@@ -1,4 +1,5 @@
 import client from '../../lib/shopify/shopify-client/shopify-client'
+import { isInShop } from '@/utils/shopStatus/shopStatus';
 import { recommendationQuery } from "@/lib/shopify/queries/queries";
 
 
@@ -60,7 +61,9 @@ export async function getProductRecommendations(productId: string, country: stri
       });
 
   
-      return response.data?.productRecommendations.slice(0,4);
+      return response.data?.productRecommendations
+        .filter((product: ProductRecommendation) => isInShop(product.handle))
+        .slice(0,4);
     } catch (error) {
       console.error('Error fetching recommendations:', error);
       return [];

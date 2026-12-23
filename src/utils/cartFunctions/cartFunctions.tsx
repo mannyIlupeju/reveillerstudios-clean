@@ -1,6 +1,8 @@
 'use client'
 
 import { setLoading, setCartItems, setError } from "../../../store/cartSlice";
+import type { CartItem } from "../../../store/cartSlice";
+import { trackCheckoutStarted } from "../track";
 import {Dispatch} from "redux"
 
 
@@ -117,7 +119,7 @@ export async function refreshCart(cartId: string, dispatch:Dispatch): Promise<an
   }
 }
 
-export async function handleCheckout(cartId: string | null) {
+export async function handleCheckout(cartId: string | null, items: CartItem[]) {
   if (!cartId) return;
 
   try {
@@ -132,6 +134,7 @@ export async function handleCheckout(cartId: string | null) {
     const data = await response.json();
     const fetchedData = data;
     if (fetchedData.data.cart) {
+      trackCheckoutStarted(items);
       window.location.href = fetchedData.data.cart.checkoutUrl;
     }
   } catch (error) {

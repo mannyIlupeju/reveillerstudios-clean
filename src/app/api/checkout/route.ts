@@ -5,7 +5,7 @@ import { isShopOpen } from '@/utils/shopStatus/shopStatus';
 
 export async function POST(req: Request) {
   // A bag saved before the shop closed can't be taken to checkout
-  if (!isShopOpen) {
+  if (!isShopOpen()) {
     return NextResponse.json({ error: 'The shop is closed' }, { status: 403 });
   }
 
